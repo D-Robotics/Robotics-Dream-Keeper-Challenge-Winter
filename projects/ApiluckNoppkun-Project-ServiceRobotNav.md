@@ -6,7 +6,7 @@
 - **Demo video:**
 - Stage 1 video: https://www.youtube.com/watch?v=c4Peek3lHeY ·
 - Stage 2 evidence: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/PROPOSAL.md —
-- Stage 2 video: [https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/PROPOSAL.md](https://youtu.be/NKrLZz1sQlU) —
+- Stage 2 video: (https://youtu.be/NKrLZz1sQlU) 
 - Stage 3 demo video planned for 2026-12-10
 - **Community post:** https://discord.com/channels/1300358874280230994/1563152274644144208
 - **License:** MIT
