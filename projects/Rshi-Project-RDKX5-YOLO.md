@@ -1,104 +1,43 @@
 # RDK Edge Guardian — Privacy-First Assistive Vision on RDK X5
 
 - **Participant:** Rshi (`rshiperfect-ux`)
-- **Stages completed:** Stage 1 — Ignite; Stage 2 — Build
+- **Stage completed:** 3 — final deliverables submitted; organizer review pending
 - **Repository:** https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo
-- **Stage 2 proposal:** https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/PROPOSAL.md
-- **Architecture:** https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ARCHITECTURE.md
-- **Engineering plan:** https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ENGINEERING_PLAN.md
-- **Roadmap:** https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ROADMAP.md
-- **Community thread:** https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1566848506369548388
+- **Demo video:** https://raw.githubusercontent.com/rshiperfect-ux/rdk-x5-stage1-yolo/main/media/rdk-edge-guardian-stage3-2026-12-01.mp4
+- **Community post:** https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1566848506369548388
 - **License:** Apache-2.0
 
-## Project Summary
+## Summary
 
-RDK Edge Guardian is a privacy-first, on-device visual assistant for a desk, room, or small workspace. A user defines safety zones and target object classes. The system captures a continuous USB-camera stream, runs YOLOv5 inference on the RDK X5 BPU, assigns short-lived track IDs on the CPU, evaluates zone and dwell-time rules, and produces a local visual or optional audio alert. Camera frames remain on the RDK X5 by default.
+RDK Edge Guardian is a local visual assistant for a desk or small workspace. It watches a fixed camera zone and alerts when a configured object remains in view beyond a dwell threshold. The prototype runs on a D-Robotics RDK X5 with a USB UVC camera: YOLOv5s detection uses the BPU while tracking, zone rules, and the ROS 2 viewer run concurrently on the CPU. The demo uses a phone as the test object and keeps camera processing on the board. It is an advisory prototype for a fixed scene, not a certified safety device.
 
-Stage 1 established the working hardware baseline: RDK OS 3.2.3, SSH and internet connectivity, a Sunplus Full HD USB UVC camera, and successful YOLOv5s inference through the D-Robotics DNN runtime. Stage 2 converts that verified demo into a scoped ROS 2 system design, compute plan, BOM, risk register, validation strategy, and dated implementation roadmap.
+The public repository contains the implementation, a reproducible Quick Start, architecture and interface notes, calibration and recovery guidance, benchmark reports, and eight approved stills. The silent 1080p walkthrough is 3 minutes 21 seconds and includes two continuous real-time AI excerpts of about 41.6 and 34.5 seconds, showing detection, dwell alerts, removal, and re-arming. A separate report documents camera and microphone receipt timing; timestamps are application receipt times, not hardware synchronization. The video and repository are published for review. Organizer acceptance and any award eligibility remain pending.
 
-## Intended User and Scenario
+## Technical Highlights
 
-The intended users are makers, home users, and small-workspace operators who need a low-cost local safety assistant without cloud video processing. The first demonstration uses a fixed camera and a configured polygonal zone. It will distinguish a brief object crossing from an object that remains beyond a dwell threshold, publish an alert, display the annotated result, and record performance diagnostics.
+- **RDK board / image:** RDK X5, RDK OS 3.2.3, Ubuntu 22.04.5, aarch64.
+- **AI model and runtime:** YOLOv5s 672×672 NV12 compiled model using D-Robotics DNN Runtime on the BPU.
+- **Sensors and actuators:** USB UVC camera; optional microphone scalar level/timing prototype; no motors or physical actuation.
+- **ROS 2 design:** ROS 2 Humble graph with camera, detector, tracker/rule, and viewer processes. Compressed image and JSON event topics connect the stages.
+- **BPU evidence and performance:** 30-minute fixed-scene run processed 27,014 frames at about 15.0 FPS; measured BPU inference mean 18.965 ms and p95 20.030 ms. Results describe this setup and are not general accuracy guarantees.
 
-The system is advisory only and is not a certified safety or medical product. No face recognition, personal identity database, or cloud frame upload is planned.
+## Architecture
 
-## Capabilities and Innovation
+`USB camera → ROS 2 camera → BPU detector → CPU tracker and dwell rules → local annotated viewer`
 
-| Layer | Planned capability |
-|---|---|
-| Perception | Continuous YOLOv5s 672x672 NV12 detection on the RDK X5 BPU |
-| Temporal reasoning | Lightweight CPU tracking with short-lived IDs |
-| Decision | Configurable class, confidence, polygon, dwell-time, hysteresis, and cooldown rules |
-| Actuation | Annotated local view, ROS 2 alert event, and optional USB audio notification |
-| Reliability | FPS/latency/drop metrics, node heartbeat, stale-data rejection, and camera reconnect |
-| Privacy | Edge-only default runtime with no off-board inference or frame upload |
+The RDK X5 runs inference and decision logic locally. See the repository's [architecture](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ARCHITECTURE.md) and [ROS 2 prototype notes](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/ros2-prototype.md).
 
-This goes beyond the stock still-image demo by adding continuous ROS 2 operation, two concurrent compute workloads, stateful zone reasoning, configuration-driven behavior, measured performance, and recovery behavior. Optional timestamped audio confirmation is isolated as a stretch feature so it cannot block the camera-first deliverable.
+## Links and Evidence
 
-## Measurable Stage 3 Targets
+- Stage evidence: [publication manifest](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/publication_manifest.json) and [evidence index](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/README.md)
+- Benchmarks: [measured benchmark and limits](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/benchmark.md)
+- Sensor timing: [receipt timing report](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/sensor-timing-2026-11-30.md)
+- Setup and recovery: [Quick Start](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/quick-start.md), [USB recovery](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/usb-recovery-2026-11-30.md), and [known limitations](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/docs/implementation-status.md)
 
-These are design targets, not measured claims. Stage 3 will publish raw benchmark logs and measured average, median, and p95 values.
+## Known Limitations and Safety
 
-| Metric | Minimum target |
-|---|---:|
-| Processed frame rate | 10 FPS |
-| End-to-end frame-to-alert latency | p95 <= 250 ms |
-| Zone-event success | At least 8/10 scripted trials |
-| False alerts in an empty zone | At most 1 per 10 minutes |
-| Camera reconnect recovery | Within 15 seconds |
-| Continuous demonstrated operation | At least 5 minutes, with a 30-minute soak-test target |
-
-## System Architecture
-
-```mermaid
-flowchart LR
-    CAM[USB UVC camera] --> CAP[camera_node]
-    CAP -->|sensor_msgs/Image| DET[detector_node]
-    DET -->|vision_msgs/Detection2DArray| TRK[tracker_node]
-    TRK -->|TrackedObjectArray| RULE[rule_engine_node]
-    RULE -->|Alert| OUT[alert_node]
-    OUT --> VIEW[annotated local view]
-    OUT --> AUDIO[optional USB audio]
-    CAP --> MET[metrics_node]
-    DET --> MET
-    TRK --> MET
-    RULE --> MET
-    MET --> LOG[benchmark CSV/JSON]
-    MIC[optional USB microphone] -.-> ACO[audio_event_node]
-    ACO -.-> RULE
-```
-
-### Compute allocation
-
-- **BPU:** YOLOv5 neural-network inference.
-- **CPU:** UVC capture, NV12 preparation/post-processing, tracking, rule state machine, ROS 2 transport, metrics, and optional audio processing.
-- **RDK storage/memory:** model, configuration, bounded latest-frame queues, and short diagnostic logs.
-- **Windows PC:** development, SSH, documentation, optional viewing, and final video editing; not required for runtime decisions.
-- **Cloud:** none in the default runtime.
-
-The required camera-first graph and complete ROS 2 topic/service table are documented in [ARCHITECTURE.md](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ARCHITECTURE.md).
-
-## Engineering Plan
-
-The project reuses the existing RDK X5, 64 GB microSD card, verified UVC webcam, power supply, and local network. No new camera is required. A USB speaker and microphone are optional; the webcam will first be checked for an exposed audio device.
-
-The five principal risks are stream performance, BPU model/runtime compatibility, unstable tracker alerts, USB disconnect/device renumbering, and optional audio schedule risk. Each has an observable trigger, mitigation, and camera-first fallback in [ENGINEERING_PLAN.md](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ENGINEERING_PLAN.md).
-
-The dated [ROADMAP.md](https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/ROADMAP.md) prioritizes the required ROS 2 detector, tracker, zone rules, metrics, and recovery path before optional features. It reserves December 10–11 for the 3–7 minute demo recording and December 14–15 for final submission and buffer.
-
-## Stage 1 Evidence
-
-- SSH and internet: https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/ssh_internet_evidence.png
-- RDK OS and SD-card layout: https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/system_sd_evidence.png
-- USB camera frame: https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/camera_evidence_02.jpg
-- YOLOv5 BPU result: https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/yolo_camera_result_02.jpg
-- BPU inference log: https://github.com/rshiperfect-ux/rdk-x5-stage1-yolo/blob/main/evidence/yolo_camera_result_02.log
-
-## Current Status and Next Step
-
-Stage 1 is complete and the Stage 2 design package is public. The next implementation step is to create the ROS 2 package skeleton, confirm the board's ROS 2 and audio-device state, and benchmark sustained USB-camera capture before integrating continuous BPU inference.
+The measured trials use a fixed camera angle, phone, and indoor lighting. Brief appearances below the configured dwell period do not alert; short detector gaps are handled by the tracker. Sensor timing records application receipt time and does not claim hardware synchronization or acoustic classification. Camera frames are processed locally by default. The system has no motors, does not identify people, and is not certified for safety-critical use.
 
 ---
 
 I agree that this showcase document may be used by the Robotics Dream Keeper Challenge organizers for program promotion, judging, and archives as described in the official README.
-
