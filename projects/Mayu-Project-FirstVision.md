@@ -43,7 +43,7 @@ This is an unmodified sample demonstration, not an integrated moving robot. No a
 I agree that this showcase document may be used by the Robotics Dream Keeper Challenge organizers for program promotion, judging, and archives as described in the official README.
 
 
-## Stage 2 — Pochaken: a four-legged companion (design proposal)
+## Stage 2 — Pochaken: original four-legged companion design (historical)
 
 Pochaken is a proposed small quadruped companion that aims to detect and follow a person. The long-term vision includes conversation and helpful information. Stage 1 bottle recognition used an existing sample; person detection, ROS 2 integration, leg movement and following remain planned, not demonstrated.
 
@@ -55,3 +55,21 @@ The design proposes USB camera input, person detection on the RDK X5, direction 
 - [Roadmap](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/ROADMAP.md)
 - [Parts, risks and engineering plan](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-engineering-plan.md)
 - [Stage 2 community post](https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298) (Discord server access required).
+
+## Stage 2 — Pochaken: revised stationary AI companion (December 14, 2026)
+
+The current challenge prototype changes from a walking/following quadruped to a stationary, dog-like AI companion. The original design above is retained as project history. To make the prototype achievable within the available time and mechanical constraints, the revised scope prioritizes perception, interaction, and integrated hardware. Walking and following remain future goals.
+
+- **Perception:** USB camera and RDK X5; BPU-based YOLO person detection in normal mode, or local OpenCV YuNet/SFace face detection and owner matching in a separate owner-recognition mode.
+- **Decision and control:** ROS 2 Humble nodes process perception states and send serial commands to Arduino UNO and M5Stack StopWatch.
+- **Actuation and interaction:** Servo-driven tail, idle/happy/angry facial expressions, greeting and warning sounds. Uncertain or absent faces request idle; stale commands request stop/idle. The unknown-person classification is not a validated security function.
+- **Prototype progress:** Owner interaction, tail movement, display and audio, and computer-independent operation have been demonstrated in development. The four-legged frame is stationary. Repeated cold-start tests, non-owner accuracy, formal safety timing and BPU performance measurements remain to be documented.
+- **Startup:** Linux systemd starts the owner-recognition mode without a connected computer. A display initialization issue was addressed during development; repeatability remains to be verified.
+
+The revised design document includes the data-flow and ROS 2 graph, compute allocation, module timing and failure handling, BOM, proposed measurable targets, risks, and roadmap.
+
+- [Revised Stage 2 design and engineering plan](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-stage2-revision.md)
+- [Participant repository](https://github.com/naosurobot-crypto/rdk-challenge-2026)
+- [Stage 2 community thread](https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298) (Discord access required; revised announcement to follow).
+
+This PR updates the Stage 2 scope only. The Stage 3 public demo, reproducible source package and benchmark evidence will be submitted separately. Private face enrollment data will not be published.
