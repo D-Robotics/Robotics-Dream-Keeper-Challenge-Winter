@@ -1,10 +1,10 @@
 # RDK X5 Vision Arm
 
-- **Participant:** Vishal Kumar Bharti ([vishal7439](https://github.com/vishal7439)), DUG Sagar lead
+- **Participant:** Bhavna Shakya ([BhavnaShakya](https://github.com/BhavnaShakya)), with help from senior Vishal Bharti ([vishal7439](https://github.com/vishal7439)), DUG Sagar lead
 - **Stage completed:** 3
 - **Repository:** https://github.com/vishal7439/rdk-x5-vision-arm
 - **Demo video:** the Stage 3 demo video (3–7 min) will be added to this PR as soon as it is uploaded. Meanwhile: [Quick start](https://github.com/vishal7439/rdk-x5-vision-arm#quick-start-from-github-in-the-rdk-x5-terminal) and [Stage 3 technical documentation](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/docs/stage3/technical.md)
-- **Community post:** the final announcement in my Discord challenge thread; the permalink will be added to this PR as soon as it is posted
+- **Community post:** the final announcement in Bhavna Shakya's Discord challenge thread; the permalink will be added to this PR as soon as it is posted
 - **License:** MIT
 
 ## Summary
@@ -95,7 +95,7 @@ The camera and YOLO11m find objects; the table_mapper places them on the table; 
 
 **Known limitations**
 
-- The pretrained COCO model finds only COCO classes (bottle, cup, cell phone and so on); a custom YOLO11 for my own objects is the next step.
+- The pretrained COCO model finds only COCO classes (bottle, cup, cell phone and so on); a custom YOLO11 for our own objects is the next step.
 - The base servo turns 40° to the left (the gears meshed a few teeth off), so the left side of the table is limited until the gear is re-meshed.
 - The ToF sensor is on jumper wires on the moving gripper and sometimes gives an I2C error; the ToF node reopens the sensor by itself.
 - The full list with workarounds is in the [known issues](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/docs/stage3/technical.md#6-known-issues) section.
