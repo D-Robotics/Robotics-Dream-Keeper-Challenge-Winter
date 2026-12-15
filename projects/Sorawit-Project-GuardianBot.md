@@ -4,13 +4,13 @@
 - **Stage completed** 2 (Build)
 - **Current submission** Stage 3 Launch stationary perception demo. Both trained YOLO11n modes ran live on the RDK X5 on December 12.
 - **Source repository** [GuardianBot](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter). [Published Stage 3 revision](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/tree/44b35d87ebf456fd0464d9beeec59c8c4e367a9c).
-- **Demo** [Public stationary demo](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214) · [Download MP4](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-Stage3-Stationary-Demo.mp4). The 3:20 video contains 65.20 seconds of YOLOv8n bench footage with a privacy mosaic and includes summaries for the later YOLO11n and ORB-SLAM3 runs.
+- **Demo** [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214). The main video shows stationary BPU detection with CPU tracking, the two YOLO11n results, a separate ORB-SLAM3 run, the physical prototype, and a labeled browser simulation.
 - **Community post** [Stage 3 announcement](https://discord.com/channels/1300358874280230994/1569703774304608317/1582095041025937419) · [Stage 2 update](https://discord.com/channels/1300358874280230994/1569703774304608317/1575211015329550439)
 - **Source license** Original GuardianBot software is licensed under AGPL-3.0-only. The D-Robotics decoder retains its Apache-2.0 notice.
 
 ## Stage 3 evidence checklist
 
-- Public demo — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214
+- Public demo — [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
 - Source and license — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter
 - Quick Start — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/44b35d87ebf456fd0464d9beeec59c8c4e367a9c/docs/stage3/QUICK_START.md
 - Technical documentation — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/44b35d87ebf456fd0464d9beeec59c8c4e367a9c/docs/stage3/TECHNICAL.md
@@ -28,7 +28,7 @@ In the December 11 hardware baseline, the earlier YOLOv8n BPU pipeline processed
 | Evidence | Input and result |
 | --- | --- |
 | YOLO11n 2026 checkpoint | On its 325-image test split, mAP50 was 92.2% and mAP50–95 was 68.8% before BPU conversion. |
-| YOLO11n v3-7 checkpoint | On its 865-image test split, mAP50 was 73.3% and mAP50–95 was 50.8% before BPU conversion. |
+| YOLO11n v3-7 checkpoint | On its 865-image test split, mAP50 was 73.3% and mAP50–95 was 50.6% before BPU conversion. |
 | YOLO11n 2026 live | 462 frames in 65.06 s at 7.10 FPS. BPU p50/p95 was 8.5/10.7 ms and CPU tracking p50/p95 was 0.1/0.9 ms. 125 frames had confirmed tracks. The publisher logged 462 ROS 2 messages. |
 | YOLO11n v3-7 live | 482 frames in 65.05 s at 7.41 FPS. BPU p50/p95 was 8.4/8.7 ms and CPU tracking p50/p95 was 0.1/0.2 ms. Four frames had confirmed tracks. The publisher logged 482 ROS 2 messages and an independent subscriber verified a confirmed track. |
 | YOLO11n BPU artifacts | Both checkpoints were compiled as Bayes-e NV12 640 × 640 models with a separate 40-image calibration set from their respective training splits. Compiler metadata confirmed the target, input type, and six detection outputs. |
