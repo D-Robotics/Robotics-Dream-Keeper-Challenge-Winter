@@ -3,7 +3,7 @@
 - **Participant:** Mayu (naosurobot-crypto)
 - **Stage completed:** 3 — Launch, submitted for review
 - **Repository:** https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken
-- **Demo video:** https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0 (public Release asset, `POCHAKEN_Stage3_v2.mov`, 4 min 23 sec; download to play if necessary)
+- **Demo video:** https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0 (public Release asset, `POCHAKEN_Stage3_v6_JP.mov`, Japanese narration, 4 min 51 sec, 150 MB)
 - **Community post:** https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298 (existing participant challenge thread; final announcement to follow; Discord server access required)
 - **License:** Apache-2.0 for original POCHAKEN source contributions; third-party materials retain their own terms.
 
@@ -53,7 +53,7 @@ Only one perception mode runs at a time. The systemd service starts owner mode. 
 
 ## Links and Evidence
 
-- [Public demo release](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0) / [download video](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/download/v1.0.0/POCHAKEN_Stage3_v2.mov)
+- [Public demo release](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0) / [download video](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/download/v1.0.0/POCHAKEN_Stage3_v6_JP.mov)
 - [Source repository and README](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken)
 - [Python source](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken/src) and [microcontroller firmware](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken/firmware)
 - [Quick Start: setup, launch, stop and recovery](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/quick-start.md)
@@ -69,7 +69,7 @@ Only one perception mode runs at a time. The systemd service starts owner mode. 
 
 This is a supervised stationary prototype, not a commercial toy or safety-rated or security system. Stale perception and command timeouts request stop/idle; both MCUs implement communication watchdogs. Actual worst-case stop latency, repeated cold starts, power headroom, thermal endurance and clean-install reproduction have not been established. The fabric must remain clear of ventilation and moving parts. Follow the documented safe stop and shutdown procedures; isolate actuator power safely if unexpected motion occurs.
 
-Owner recognition is a local CPU experiment with empirical thresholds, not a validated security feature. Real non-owner accuracy and liveness have not been tested. The warning expression in the video is manually demonstrated; it does not establish automatic stranger recognition. The continuous robot footage and separately captured BPU logs are not a synchronized measurement. The standalone startup mechanism is documented; the current video does not independently demonstrate a full cold boot. The demo's 720p resolution is below the preferred 1080p. Model binaries and private face enrollment features are intentionally excluded.
+Owner recognition is a local CPU experiment with empirical thresholds, not a validated security feature. Real non-owner accuracy and liveness have not been tested. The warning expression in the video is manually demonstrated; it does not establish automatic stranger recognition. The continuous robot footage and separately captured BPU logs are not a synchronized measurement. The standalone startup mechanism is documented; the current video does not independently demonstrate a full cold boot. The demo's 910 × 512 resolution is below the preferred 1080p. Model binaries and private face enrollment features are intentionally excluded.
 
 ## Previous stages
 
