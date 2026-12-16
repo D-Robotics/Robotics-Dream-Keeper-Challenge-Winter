@@ -24,11 +24,11 @@ The board arrived on Dec 14 and was brought up the next day.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Flash | RDK OS 3.5.0 (Ubuntu 22.04, TogetheROS Humble) on microSD, desktop image | [OS version](../docs/evidence/stage1_os_version.jpg) |
-| Network + SSH | Wi-Fi, SSH from a laptop; system updated, 2 GB swap added | [SSH](../docs/evidence/stage1_ssh.png) |
-| Camera | RDK X5 camera module on MIPI, 960×544 NV12 at 30 FPS, viewed in the TogetheROS web display | [Camera](../docs/evidence/stage1_camera.png) |
-| YOLO on the BPU | Stock YOLO11m from the RDK Model Zoo via `dnn_node_example`, live on the camera at 30 FPS | [Detections](../docs/evidence/stage1_yolo_bpu.png), [node log](../docs/evidence/stage1_yolo_log.txt) |
-| BPU timing | 40–59 ms inference per frame and a 30 FPS detection pipeline while cool | [node log](../docs/evidence/stage1_yolo_log.txt), [`hrt_model_exec perf`](../docs/evidence/stage1_hrt_perf.txt) |
+| Flash | RDK OS 3.5.0 (Ubuntu 22.04, TogetheROS Humble) on microSD, desktop image | [OS version](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_os_version.jpg) |
+| Network + SSH | Wi-Fi, SSH from a laptop; system updated, 2 GB swap added | [SSH](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_ssh.png) |
+| Camera | RDK X5 camera module on MIPI, 960×544 NV12 at 30 FPS, viewed in the TogetheROS web display | [Camera](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_camera.png) |
+| YOLO on the BPU | Stock YOLO11m from the RDK Model Zoo via `dnn_node_example`, live on the camera at 30 FPS | [Detections](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_bpu.png), [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt) |
+| BPU timing | 40–59 ms inference per frame and a 30 FPS detection pipeline while cool | [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt), [`hrt_model_exec perf`](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_hrt_perf.txt) |
 
 **Finding: cooling.** With no heatsink or fan, the board reached 91.4 °C within a minute of running YOLO11m. It then throttled: inference rose to 180–199 ms per frame, detection dropped to about 20 FPS and the CPU clock fell from 1.5 to 1.2 GHz. The `hrt_model_exec perf` run (97.7 ms average, 45 ms best) was taken in that hot state, so it isn't a benchmark. A heatsink and fan come next, and Stage 3 benchmarks will be measured with cooling. Elf-101 itself uses the much smaller YOLO11n.
 
