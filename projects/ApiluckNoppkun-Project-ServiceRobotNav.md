@@ -1,33 +1,41 @@
 # Service Robot Kit for Autonomous Navigation on RDK X5
 
 - **Participant:** Apiluck Noppkun (Bruce) · [@banh0001](https://github.com/banh0001)
-- **Stage completed:** 2
-- **Repository:** https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN
-- **Demo video:**
-- Stage 1 video: https://www.youtube.com/watch?v=c4Peek3lHeY ·
-- Stage 2 evidence: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/PROPOSAL.md —
-- Stage 2 video: (https://youtu.be/NKrLZz1sQlU) 
-- Stage 3 demo video planned for 2026-12-10
+- **Stage completed:** 3
+- **Repository:** https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN (Stage 3 code and docs: [`stage3-launch/`](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage3-launch))
+- **Demo video:** https://youtu.be/MUv2hgpNYK8
+  - BPU vs CPU benchmark video: https://www.youtube.com/watch?v=uJ1b2kp6LsA
+  - Earlier stages: [Stage 1](https://www.youtube.com/watch?v=c4Peek3lHeY) · [Stage 2](https://youtu.be/NKrLZz1sQlU)
 - **Community post:** https://discord.com/channels/1300358874280230994/1563152274644144208
-- **License:** MIT
+- **License:** MIT for the author's code. The ESP32 firmware adapted from linorobot2_hardware is Apache-2.0. Details: [THIRD_PARTY_NOTICES.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/THIRD_PARTY_NOTICES.md)
 
 ## Summary
 
-Voice assistants rarely understand Thai well, and none can move around a home. Home robots are usually driven from apps or joysticks, which is hard for people who are not comfortable with technology, such as older family members. LULU (ลูลู่) is a service robot that anyone can control by speaking everyday Thai into their own phone browser, with no app to install.
+Voice assistants rarely understand Thai well, and none can move around a home. Home robots are usually driven from apps or joysticks, which is hard for people who are not comfortable with technology, such as older family members. LULU (ลูลู่) is a service robot that anyone can control by speaking everyday Thai into their own phone browser, with no app to install. English and Chinese also work.
 
-LULU is an indoor 4-wheel mecanum robot built on the D-Robotics RDK X5. Users hold a button and say "เดินหน้าหนึ่งเมตร" (forward one metre), "ไปห้องครัว" (go to the kitchen) or "เห็นอะไรบ้าง" (what do you see?). It drives to named places on a saved map with Nav2 and answers in Thai voice and text. YOLO11n runs on the RDK X5 BPU, and each detection is fused with the RPLidar A1 scan, so LULU can say how many metres away each person or object is.
+LULU is an indoor 4-wheel mecanum robot built on the D-Robotics RDK X5. YOLO11n runs on the RDK X5 BPU at 18.9 FPS, which is the camera's frame-rate limit. Each detection is fused with the LiDAR scan for distance, so LULU can say what it sees and how far away it is. It can also drive itself to an object it has seen: "ไปหาเก้าอี้" (go to the chair) sends a Nav2 goal 0.7 m from the remembered chair, and the camera then closes in. An ESP32 with micro-ROS runs mecanum kinematics and four wheel PID loops. The RDK X5 runs vision, the LiDAR, the EKF and telemetry. SLAM, Nav2 and the voice stack run on a host PC.
 
-An ESP32 with micro-ROS runs mecanum inverse kinematics and four PID wheel loops at 50 Hz. The RDK X5 runs the micro-ROS agent, EKF, LiDAR driver, vision bridge and live telemetry in a ROS 2 Jazzy container. Nav2, SLAM Toolbox and the voice/web stack run on a host PC. Thai ASR and an LLM agent with robot tools use the Typhoon API, and an offline keyword parser keeps core commands working without the Internet.
-
-Current result: the robot base, BPU vision (9.6 FPS, 26–35 ms per frame), distance fusion and the Thai voice interface already work. Stage 2 delivers the full design: concept with 12 measurable goals, architecture, compute allocation, BOM, a day-by-day roadmap and five risks with pivot triggers. Stage 3 targets voice navigation to saved places on the real robot.
+Result: 10 of the 12 measurable goals from Stage 2 were met. These include BPU throughput and latency, LiDAR distance error of 1–2 cm, Thai command recognition at 14/15, immediate stop, and more than one hour on a battery. Voice navigation reached the target in 7 of 9 real-robot trials; the other 2 were stopped by the operator. The LLM path is still too slow (p90 10.8 s). All results, including the misses, are in [RESULTS.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/RESULTS.md).
 
 ## Technical Highlights
 
-- **RDK board / image:** RDK X5 · RDK OS 3.5.0 (Ubuntu 22.04) · ROS 2 Jazzy in Docker (`lulugang:jazzy`, `--net=host`); host PC Ubuntu 24.04 + Jazzy
-- **AI model and runtime:** YOLO11n detect, 640×640, NV12, INT8 `.bin` on the BPU via `hbm_runtime` (80 COCO classes, Thai labels) · Typhoon Thai ASR + LLM with function calling (cloud) · offline Thai keyword parser · Thai TTS (gTTS / MMS-TTS-tha)
-- **Sensors and actuators:** Orbbec Astra Pro RGB 640×480 · RPLidar A1 (~10 Hz) · MPU6050 IMU · 4× IG32E-100K encoder motors with Cytron MD10C drivers · 100 mm mecanum wheels · phone mic/speaker
-- **ROS 2 design:** ESP32 `lulu_robot_base_node` → micro-ROS agent → `ekf_filter_node` (`/odom`) · `sllidar_node` (`/scan`) · `yolo_bpu_relay` (`/yolo/detections`, `vision_msgs/Detection2DArray`) · `rdk_monitor` (`/rdk/status`) on the RDK X5; `web_server`, `asr_node`, `intent_node`, `tts_node`, `executor_node`, `nav_node` (NavigateToPose action) + Nav2 + SLAM Toolbox on the PC; `twist_mux` is the only `/cmd_vel` writer (joystick > keyboard > voice > follow > Nav2, plus e-stop lock). Full interface table: [ARCHITECTURE.md §5](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/ARCHITECTURE.md#5-ros-2-node-graph)
-- **BPU evidence and performance:** YOLO11n on BPU **9.6 FPS, 26–35 ms/frame**; RDK X5 with the full robot stack idle **CPU ≈ 13 %, 57 °C**; `/odom` ≈ 40 Hz, `/scan` ≈ 10 Hz. BPU/CPU load, temperature and FPS are shown live on the phone (`/rdk/status`).
+- **RDK board / image:** RDK X5 · RDK OS 3.5.0 (Ubuntu 22.04) · ROS 2 Jazzy in Docker (`--net=host`). Host PC: Ubuntu 24.04 + Jazzy.
+- **AI model and runtime:**
+  - YOLO11n detect, 640×640 NV12, INT8 `.bin` on the BPU via `hbm_runtime`. The sha256 is identical to the RDK Model Zoo file.
+  - ASR on the PC: Typhoon (Thai), Whisper-small int8 (English/Chinese).
+  - Offline keyword parser, plus a Typhoon LLM agent with robot tools.
+  - TTS reply on the phone.
+- **Sensors and actuators:** Orbbec Astra Pro RGB 640×480 · RPLidar A1 · MPU6050 IMU · 4× encoder motors with Cytron MD10C drivers · 100 mm mecanum wheels · phone mic and speaker.
+- **ROS 2 design:**
+  - **RDK X5:** ESP32 (micro-ROS) → agent → `ekf_filter_node` (`/odom`) · `sllidar_node` (`/scan`) · `yolo_relay` (`/yolo/detections` with LiDAR range) · `rdk_monitor` (`/rdk/status`).
+  - **PC:** `web_server`, `asr_node`, `intent_node`, `executor_node`, `behavior_node` (find / follow), `object_memory_node`, and `nav_node` (Nav2 + SLAM Toolbox).
+  - `twist_mux` is the only `/cmd_vel` writer, with an e-stop lock.
+  - Interfaces: [INTERFACES.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/INTERFACES.md).
+- **BPU evidence and performance:**
+  - `hrt_model_exec`: **8.86 ms · 112.7 FPS** (1 thread), 187.9 FPS (2 threads).
+  - Live robot pipeline: **18.9 FPS, 23.5 ms per frame**. Board CPU **34 %**, **68–70 °C**, with LiDAR, EKF, micro-ROS and telemetry running at the same time.
+  - Same board, same frames on the CPU (ONNX FP32, 8 cores): **2.3 FPS, 433 ms, 100 % CPU**.
+  - The BPU and CPU detections agree at 93–100 % (IoU 0.99).
 
 ## Architecture
 
@@ -35,13 +43,13 @@ Current result: the robot base, BPU vision (9.6 FPS, 26–35 ms per frame), dist
 %%{init: {'theme':'base','themeVariables':{'fontSize':'16px','fontFamily':'Arial, Helvetica, sans-serif','primaryColor':'#E3F2FD','primaryTextColor':'#1F2A44','primaryBorderColor':'#1565C0','lineColor':'#7A869A','textColor':'#1F2A44','titleColor':'#1F2A44','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F5F7FA','clusterBorder':'#7A869A'}}}%%
 flowchart LR
   subgraph S["Sensors"]
-    MIC["Phone mic"]
+    MIC["Phone mic (browser)"]
     RGB["Astra Pro RGB"]
     LIDAR["RPLidar A1"]
     ODO["Encoders + MPU6050"]
   end
   subgraph AI["AI / Perception"]
-    ASR["Thai ASR (cloud)"]
+    ASR["ASR on PC: Typhoon (TH) / Whisper (EN, ZH)"]
     NLU["Keyword parser / LLM agent"]
     YOLO["YOLO11n on BPU"]
     FUSE["Camera + LiDAR range"]
@@ -56,7 +64,7 @@ flowchart LR
   subgraph A["Actuators"]
     ESP["ESP32 IK + PID"]
     WHL["4x mecanum wheels"]
-    SPK["Thai TTS on phone"]
+    SPK["TTS reply on phone"]
   end
   MIC --> ASR --> NLU --> INT
   RGB --> YOLO --> FUSE --> INT
@@ -85,39 +93,54 @@ flowchart LR
   linkStyle default stroke:#7A869A,stroke-width:2px
 ```
 
-Sensors feed the AI layer: Thai speech goes to the cloud ASR and then the keyword parser or LLM agent, camera frames go to YOLO on the BPU and are fused with LiDAR for distance, and wheel odometry + IMU go to the EKF and SLAM/AMCL. `intent_node` turns requests into Nav2 goals or motion primitives. `twist_mux` arbitrates all velocity sources before the ESP32 drives the wheels. PNG: [system_flow.png](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/images/system_flow.png). Hardware topology, detailed flow and the full ROS 2 graph: [ARCHITECTURE.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/ARCHITECTURE.md).
+Sensors feed the AI layer: Speech is transcribed on the PC (Typhoon ASR for Thai, Whisper for English/Chinese) and then the keyword parser or LLM agent, camera frames go to YOLO on the BPU and are fused with LiDAR for distance, and wheel odometry + IMU go to the EKF and SLAM/AMCL. `intent_node` turns requests into Nav2 goals or motion primitives. `twist_mux` arbitrates all velocity sources before the ESP32 drives the wheels. PNG: [system_flow.png](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/images/system_flow.png). Architecture as built, including multi-sensor timing: [stage3-launch/docs/ARCHITECTURE.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/ARCHITECTURE.md).
 
 ## Benchmarks
 
-| Resolution | Model | FPS | Inference latency | CPU load (RDK X5) | BPU load |
+| Resolution | Model / runtime | FPS | Latency | CPU load (RDK X5) | Notes |
 |---|---|---|---|---|---|
-| 640×480 camera → 640×640 input | YOLO11n detect, INT8, NV12 | 9.6 | 26–35 ms | ≈ 13 % (stack idle); full-demo value measured on 2026-12-08 | 25–45 % expected; measured on 2026-12-08 |
+| 640×640 NV12 | YOLO11n INT8, `hrt_model_exec`, 1 thread | 112.7 | 8.86 ms | — | CPU governor `performance` |
+| 640×480 camera → 640×640 | YOLO11n INT8, BPU, live robot pipeline | **18.9** | 23.5 ms | **34 %** (full robot stack), 68–70 °C | Camera-limited |
+| 640×480 camera → 640×640 | YOLO11n INT8, BPU, `yolo_compare` A/B | 19.0 | 30.0 ms (14.7 ms infer) | 23 % | Same frames as the row below |
+| 640×480 camera → 640×640 | YOLO11n FP32, CPU (onnxruntime, 8 threads) | 2.3 | 433 ms (401 ms infer) | 100 % | 93–100 % box agreement with the BPU |
+
+Full table and method: [RESULTS.md §1](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/RESULTS.md#1-bpu-benchmark--yolo11n-detect-on-the-rdk-x5) · raw data: [evidence/](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage3-launch/evidence)
 
 ## Links and Evidence
 
-- Stage 2 evidence:
-  - Proposal (Challenges 1–3): https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/PROPOSAL.md
-  - Concept and measurable goals: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/CONCEPT.md
-  - Architecture (flow, modules, compute, ROS 2 graph, core-affinity table): https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/ARCHITECTURE.md
-  - BOM: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/BOM.md
-  - Roadmap: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/ROADMAP.md
-  - Risks: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/RISKS.md
-  - Project structure: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/PROJECT_STRUCTURE.md
-  - Diagrams (PNG): https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage2-build/docs/images
-- Stage 1 evidence:
-  - Screenshots A, B, C: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage1-ignite/images
-  - Logs and raw images: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage1-ignite/evidence
-  - Guide: https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage1-ignite/README.md
-- Benchmarks: table above; full-demo CPU/BPU load to be added on 2026-12-08
+- **Stage 3 evidence:**
+  - Demo video: https://youtu.be/MUv2hgpNYK8
+  - BPU vs CPU video: https://www.youtube.com/watch?v=uJ1b2kp6LsA
+  - Source code and Quick Start (clone, build, launch, stop, recovery): [stage3-launch/README.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/README.md)
+  - Install guides: [RDK X5](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/INSTALL_RDK.md) · [PC](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/INSTALL_PC.md) · [ESP32 firmware](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/FIRMWARE_ESP32.md)
+  - Usage: [USAGE.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/USAGE.md)
+  - Architecture as built: [ARCHITECTURE.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/ARCHITECTURE.md)
+  - Interfaces: [INTERFACES.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/INTERFACES.md)
+  - Calibration: [CALIBRATION.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/CALIBRATION.md)
+  - Safety: [SAFETY.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/SAFETY.md)
+  - Known issues and recovery: [KNOWN_ISSUES_RECOVERY.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/KNOWN_ISSUES_RECOVERY.md)
+  - Results, goals G1–G12: [RESULTS.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/RESULTS.md)
+  - Plan vs actual: [PLAN_VS_ACTUAL.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/PLAN_VS_ACTUAL.md)
+  - Lessons learned: [LESSONS_LEARNED.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/LESSONS_LEARNED.md)
+- **Benchmarks:** [RESULTS.md §1](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/RESULTS.md) · [evidence/bpu_perf.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/evidence/bpu_perf.md) · [evidence/yolo_compare/](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage3-launch/evidence/yolo_compare)
+- **Stage 2 evidence:** [PROPOSAL.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/PROPOSAL.md) · [CONCEPT.md, goals G1–G12](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/CONCEPT.md) · [BOM](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage2-build/docs/BOM.md)
+- **Stage 1 evidence:** [stage1-ignite/](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/tree/main/stage1-ignite)
 
 ## Known Limitations and Safety
 
-- Navigation (Nav2 + SLAM) was tuned on an earlier mecanum base and in simulation; it is not yet verified on LULU. Fallback if fewer than 6/10 runs succeed by 12-06: two short waypoints, then voice motion primitives.
-- Distance is camera bearing + LiDAR (the Astra depth stream is not used yet) and is not yet calibrated. Objects outside the LiDAR plane use a coarse size-based estimate.
-- Thai ASR and the LLM need Internet; without it only keyword commands and typed input work.
-- Nav2/SLAM and the voice stack run on a host PC over Wi-Fi, so a network drop stops navigation (the robot halts safely).
-- Safety: speed capped in firmware at ≈ 0.25 m/s; STOP button and the word "หยุด" override every source through twist_mux with an e-stop lock; ESP32 stops the motors if no command arrives for 200 ms; LiDAR guard blocks forward motion under 0.35 m; hardware E-stop on the 12 V motor rail.
-- No API keys, Wi-Fi credentials or device serials are published. YOLO11n is AGPL-3.0 (Ultralytics) and D-Robotics samples/models are referenced, not redistributed.
+- **LLM path is slow:** p90 10.8 s against a 4 s goal. Keyword commands, such as moving, turning, stopping and finding, skip the LLM and respond in 1–2 s.
+- **Small objects:** objects the LiDAR cannot see, such as a bottle below the scan plane, get a size-based distance estimate with about 20–30 % error. Objects the LiDAR does see are within 1–2 cm.
+- **Network:** Nav2, SLAM and the voice stack run on a host PC over Wi-Fi. If the network drops, the ESP32 watchdog stops the wheels within 200 ms.
+- **Mishearing:** ASR can mishear. One case was found where a misheard "stop" started follow-me. It is documented in [RESULTS.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/RESULTS.md) with a planned fix.
+- **Safety layers:**
+  - Firmware speed cap of about 0.25 m/s.
+  - ■ STOP button and the spoken "หยุด / stop / 停" go straight to an e-stop lock in `twist_mux`, bypassing the LLM.
+  - 200 ms command watchdog on the ESP32.
+  - LiDAR guard at 0.35 m.
+  - Hardware E-stop on the 12 V motor rail, shown at 5:12 in the demo video.
+
+  Details: [SAFETY.md](https://github.com/banh0001/RDK-Dream-Keeper-Winter-2026-APILUCK-NOPPKUN/blob/main/stage3-launch/docs/SAFETY.md).
+- **Not published:** no API keys, Wi-Fi credentials or device serials. YOLO11n (AGPL-3.0) and the D-Robotics BPU model are downloaded at install time, not redistributed.
 
 ---
 
