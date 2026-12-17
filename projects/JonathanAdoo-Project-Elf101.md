@@ -1,61 +1,75 @@
-# Elf-101: a Christmas helper robot on RDK X5
+# Elf-101: a Christmas hamper packing helper on RDK X5
 
 - **Participant:** Jonathan Darko Adoo (@adoodevv), Accra, Ghana
-- **Stage completed:** 2
+- **Track:** Fun Robotics
+- **Stage completed:** 1 (Ignite) and 2 (Build); Stage 3 (Launch) in progress
 - **Repository:** https://github.com/adoodevv/elf101
-- **Demo video:** Stage 2 is a design stage; the demo video comes with Stage 3. Design documents are linked below.
+- **Demo video:** comes with Stage 3. Stage 1 evidence is linked below.
 - **Community post:** https://discord.com/channels/1300358874280230994/1572201776180887602
 - **License:** MIT
 
 ## Summary
 
-Elf-101 turns a low-cost SO-101 robot arm into a Christmas helper with the RDK X5 as its only computer. Wrapped gifts and ornaments sit anywhere on a table; you ask for one ("give me the red gift", "put the ornaments in the basket"), and Elf-101 finds it with the RDK stereo camera, works out where it is in 3D, picks it up and delivers it.
+Elf-101 turns a low-cost SO-101 robot arm into a Christmas hamper packing helper, with the RDK X5 as its only computer. Volunteers pour small donated items into a tray: wrapped sweets, small biscuit packs and a 3D-printed toy cat. Elf-101 recognises each item, packs it into the hamper that still needs it, and keeps a live count so every hamper matches the recipe (3 hampers × 3 sweets, 2 biscuits, 1 toy). It pauses whenever a hand enters its workspace, so people can keep working beside it.
 
-Most detection demos stop at boxes on a screen. Here every detection has to end in a physical grasp, so the whole loop has to be fast, accurate in 3D and safe. YOLO runs on the BPU, stereo depth replaces hand-measured table heights, the CPU handles inverse kinematics and servo control, and a GPIO stop button can halt the arm without any software in the way.
+Most detection demos stop at boxes on a screen. Here every detection has to end in a correct, physical placement, and the robot shares the table with people. Two models run on the BPU at once: a YOLO item detector fine-tuned on the actual items, and D-Robotics' hand detector, which gates every arm command.
 
 The project is also meant for classrooms: I teach robotics at Mikrobot Academy in Ghana, and Elf-101 is built so a school could rebuild it with an open-source arm and a single board, with no cloud or GPU laptop.
 
-Stage 2 result: the proposal, architecture (data flow, module table, compute split, ROS 2 graph) and engineering plan (BOM, risks, roadmap) are published, with measurable targets set before building: at least 15 FPS detection on the BPU, at least 80% pick success over 20 trials, and an emergency stop within 200 ms.
+Targets set before building: item detection at least 15 FPS on the BPU with both models running, at least 90 % of items found and named on test images, at least 80 % successful picks over 20 trials, the arm holding still within 300 ms of a hand entering, and the stop button acting within 200 ms.
+
+## Stage 1 evidence (Dec 15)
+
+The board arrived on Dec 14 and was brought up the next day.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Flash | RDK OS 3.5.0 (Ubuntu 22.04, TogetheROS Humble) on microSD, desktop image | [OS version](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_os_version.jpg) |
+| Network + SSH | Wi-Fi, SSH from a laptop; system updated, 2 GB swap added | [SSH](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_ssh.png) |
+| Camera | RDK X5 camera module on MIPI, 960×544 NV12 at 30 FPS, viewed in the TogetheROS web display | [Camera](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_camera.png) |
+| YOLO on the BPU | Stock YOLO11m from the RDK Model Zoo via `dnn_node_example`, live on the camera at 30 FPS | [Detections](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_bpu.png), [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt) |
+| BPU timing | 40–59 ms inference per frame and a 30 FPS detection pipeline while cool | [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt), [`hrt_model_exec perf`](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_hrt_perf.txt) |
+
+**Finding: cooling.** With no heatsink or fan, the board reached 91.4 °C within a minute of running YOLO11m. It then throttled: inference rose to 180–199 ms per frame, detection dropped to about 20 FPS and the CPU clock fell from 1.5 to 1.2 GHz. The `hrt_model_exec perf` run (97.7 ms average, 45 ms best) was taken in that hot state, so it isn't a benchmark. A heatsink and fan come next, and Stage 3 benchmarks will be measured with cooling. Elf-101 itself uses the much smaller YOLO11n.
 
 ## Technical Highlights
 
-- **RDK board / image:** RDK X5 (sponsored by D-Robotics); official RDK OS image via RDK Studio
-- **AI model and runtime:** YOLO from the RDK Model Zoo on the BPU, fine-tuned on photos of the actual props if needed
-- **Sensors and actuators:** RDK stereo camera (MIPI CSI); SO-101 arm with 6 Feetech STS3215 servos over USB serial; GPIO emergency-stop button
-- **ROS 2 design:** camera, detector, depth, locator, task and arm nodes; pick-and-place as a ROS 2 action; e-stop on its own topic
-- **BPU evidence and performance:** targets set in Stage 2 (≥ 15 FPS at 640×640); measured results come in Stage 3
+- **RDK board / image:** RDK X5 4 GB (sponsored by D-Robotics), RDK OS 3.5.0
+- **AI models and runtime:** YOLO11n fine-tuned on the hamper items, compiled for the BPU with the RDK Model Zoo toolchain; D-Robotics' `mono2d_body_detection` model for hands. Both run on the BPU at the same time.
+- **Sensors and actuators:** RDK X5 camera module (MIPI CSI) above a fixed-height table; SO-101 arm with the ElRobot parallel gripper, Feetech STS3215 servos over USB serial, driven through LeRobot's `SO101Follower`; GPIO stop button
+- **ROS 2 design:** four nodes: `mipi_cam`, `dnn_node_example` (items) and `mono2d_body_detection` (hands) from D-Robotics, plus `elf_node` (Python) for the hamper ledger, packing planner, motion gate and arm
+- **Locating items without depth:** the table height is fixed, so a pixel-to-table homography, calibrated with the arm's own fingertips, turns each detection into an arm target; top-down inverse kinematics from the SO-101 model
+- **Safety:** the motion gate is checked before every servo command; a hand in view, or hand data older than 200 ms, holds the arm in place. The stop button aborts the move and latches until reset.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  cam["Stereo camera"] --> det["Detector (YOLO on BPU)"]
-  cam --> depth["Stereo depth"]
-  det --> loc["Locator: 2D box + depth → 3D point"]
-  depth --> loc
-  ui["Task input"] --> plan["Task planner"]
-  loc --> plan
-  plan --> ik["Grasp + IK"]
-  ik --> arm["SO-101 arm driver"]
-  estop["GPIO stop button"] --> arm
+  cam["RDK camera (MIPI)"] --> det["Item YOLO11n (BPU)"]
+  cam --> hand["Hand detector (BPU)"]
+  det --> plan["Packing planner + hamper ledger"]
+  hand --> gate["Motion gate"]
+  estop["GPIO stop button"] --> gate
+  plan --> arm["SO-101 arm (LeRobot)"]
+  gate --> arm
+  plan --> status["Live hamper counts"]
 ```
-
-Full details: [ARCHITECTURE.md](https://github.com/adoodevv/elf101/blob/main/docs/ARCHITECTURE.md)
 
 ## Links and Evidence
 
-- Stage 2 proposal: https://github.com/adoodevv/elf101/blob/main/docs/PROPOSAL.md
-- Architecture: https://github.com/adoodevv/elf101/blob/main/docs/ARCHITECTURE.md
-- Engineering plan (BOM, risks, layout): https://github.com/adoodevv/elf101/blob/main/docs/ENGINEERING_PLAN.md
+- Proposal: https://github.com/adoodevv/elf101/blob/main/docs/PROPOSAL.md
+- Engineering plan (BOM, risks): https://github.com/adoodevv/elf101/blob/main/docs/ENGINEERING_PLAN.md
+- Arm, camera and packing loop runbook: https://github.com/adoodevv/elf101/blob/main/docs/ARM_SETUP.md
 - Roadmap: https://github.com/adoodevv/elf101/blob/main/ROADMAP.md
-- Stage 1 evidence (flash, SSH, camera, YOLO on BPU): to be added when the board arrives
-- Benchmarks: Stage 3
+- Stage 1 evidence: https://github.com/adoodevv/elf101/tree/main/docs/evidence
+- Benchmarks and 20-pick evaluation: Stage 3
 
 ## Known Limitations and Safety
 
-- The board is being shipped to Ghana, so Stage 1 bring-up follows Stage 2 on the rolling schedule.
-- Round ornaments may slip in the gripper; the fallback is boxes and ornaments with hooks.
-- Safety: joint speed limits and a workspace box in the arm driver, a latched GPIO emergency stop, and a fold-to-rest safe shutdown.
+- The board arrived on Dec 14, so Stage 1 follows Stage 2; D-Robotics extended the deadline to Dec 23.
+- The board needs active cooling; without it, it throttles within a minute under YOLO load (see above).
+- Items are kept small and grippable for the parallel gripper's 54 mm opening; a fixed table height is assumed.
+- The stop button is read in software and stops the arm at its next 20 ms control step; a switch in the servo power line is the hardware backup.
 
 ---
 
