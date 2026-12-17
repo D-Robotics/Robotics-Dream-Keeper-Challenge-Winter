@@ -1,75 +1,82 @@
-# First Vision on RDK X5
+# POCHAKEN | A small AI companion on RDK X5
 
 - **Participant:** Mayu (naosurobot-crypto)
-- **Stage:** 1 — Ignite, submitted for review
-- **Repository:** https://github.com/naosurobot-crypto/rdk-challenge-2026
-- **Demo evidence:** https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/usb_camera.png
-- **Community post:** https://discord.com/channels/1300358874280230994/1566089489791590702/1569696959873421362 (Discord server access required)
-- **License:** No license has been specified for the participant's repository. The demo is an existing RDK sample; consult its original terms.
+- **Stage completed:** 3 — Launch, submitted for review
+- **Repository:** https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken
+- **Demo video:** https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0 (public Release asset, `POCHAKEN_Stage3_v6_JP.mov`, Japanese narration, 4 min 51 sec, 150 MB)
+- **Community post:** https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298 (existing participant challenge thread; final announcement to follow; Discord server access required)
+- **License:** Apache-2.0 for original POCHAKEN source contributions; third-party materials retain their own terms.
 
 ## Summary
 
-This Stage 1 project explores how to bring up an RDK X5 and run a first on-device computer vision task with a USB webcam. The aim was to establish a working foundation for future robotics experiments: boot the board, connect it to a development computer and the internet, read camera input, and run an observable AI demo.
+POCHAKEN is a small, stationary, dog-inspired companion robot that responds to people through tail movement, expressive eyes and sound. The project began with a first USB-camera vision experiment on the RDK X5 and then a proposed walking quadruped. During development, I revised the mechanical scope to prioritize a working interaction system within the available time and hardware constraints. The resulting prototype combines a handmade soft fabric cover, a stationary Tamiya frame, a servo-driven tail and a round display.
 
-I flashed RDK OS 3.5.0 Desktop to a microSD card with RDK Studio, booted the board, and connected it to a Mac using Type-C direct and SSH. After connecting the board to Wi-Fi, I confirmed internet access. A USB webcam was recognized and a capture test succeeded. I then ran the existing USB camera YOLO sample on the RDK X5 and observed bounding boxes and bottle labels on two bottles. The linked repository records the commands, screenshots, and troubleshooting notes. The detection program is an existing sample, not a newly trained or custom model.
+In person mode, a BPU-accelerated YOLOv5s model detects people from a USB camera. ROS 2 nodes coordinate behavior, servo control and facial expressions through serial links to two microcontrollers. A separate owner-recognition mode uses CPU-based OpenCV face matching with locally enrolled features, and can start through systemd without a development computer. Private enrollment data is excluded from the public source package.
 
-During setup, image decompression initially failed due to insufficient free space on the Mac. After freeing space and restoring the image, flashing succeeded. A Raspberry Pi camera cable did not fit the RDK connector, so I used a USB webcam. This is an initial vision experiment; a complete robot and an integrated control system are future work.
+The integrated prototype responded with tail movement, facial expressions and sound during development. The published measurements establish model-only throughput and application-level perception output rate; they are not measurements of physical response latency. The public demonstration includes continuous robot footage, hardware details, expression demonstrations and separately recorded benchmark results. Walking, following and validated security recognition remain future work. This project is a learning prototype focused on making perception, control and physical interaction work together.
 
 ## Technical Highlights
 
-- **Board / image:** RDK X5, RDK OS 3.5.0 Desktop.
-- **AI demo:** Existing `usb_camera_yolov5x.py` sample; bottle detection shown on the board's remote desktop.
-- **Sensor:** USB webcam; `/dev/video0` and `/dev/video1` detected.
-- **ROS 2:** Not used in this Stage 1 demo.
-- **BPU / performance:** Not separately verified or benchmarked.
+- **RDK board / image:** RDK X5, RDK OS 3.5.0 Desktop, Ubuntu 22.04, ROS 2 Humble.
+- **AI model and runtime:** BPU YOLOv5s (`yolov5s_v2_672x672_bayese_nv12`), 672 × 672 NV12; DNN 1.24.5, HBRT 3.15.55.0. Separate CPU mode uses YuNet and SFace.
+- **Sensors and actuators:** One Logitech C270n USB webcam, Arduino UNO R3 with tail servo on D10, M5Stack StopWatch display and speaker, stationary quadruped frame.
+- **ROS 2 design:** Person detection or face identity publishes state; behavior nodes generate commands; independent serial bridges drive tail and expression/audio. The two perception modes are alternatives, not concurrent models.
+- **Concurrent workloads:** Person-mode BPU inference, CPU ROS 2 behavior, tail control and display/sound run together. The integrated development test recorded WAG/STOP and HAPPY/IDLE transitions.
+- **BPU evidence and performance:** Measurements collected December 14, 2026; raw logs linked below.
+
+| Measurement | Result |
+|---|---:|
+| BPU model-only throughput (200 frames, one thread) | 51.375555 FPS |
+| Mean model-only latency | 19.451763 ms |
+| Live ROS 2 person-detection output rate | 5.871 Hz (last mean, 651-message window) |
+| BPU utilization during person-mode detection | 6–11%, mean 7.2% (35 samples) |
+
+The model-only test used no real input file and reported a runtime/build version mismatch. Board-wide BPU utilization was measured without an idle baseline. The topic rate is a processed-frame proxy, not end-to-end reaction latency.
 
 ## Architecture
 
-USB webcam → RDK X5 camera sample and YOLO detection → remote desktop display. The Mac provides RDK Studio and remote access.
+```mermaid
+flowchart LR
+ C[USB camera] --> P[YOLOv5s BPU person mode]
+ C --> F[YuNet / SFace CPU owner mode]
+ P --> B[ROS 2 behavior]
+ F --> G[ROS 2 guard behavior]
+ B --> S[Tail serial bridge]
+ G --> S
+ B --> E[Expression control]
+ G --> E
+ S --> U[Arduino UNO and tail servo]
+ E --> M[StopWatch display and sound]
+```
+
+Only one perception mode runs at a time. The systemd service starts owner mode. One camera is used, so no multi-sensor fusion is claimed; module timing, freshness thresholds and serial interfaces are documented.
 
 ## Links and Evidence
 
-- [Flash completion](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/flash.png)
-- [SSH session](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/ssh.png)
-- [Camera and AI output](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/usb_camera.png)
-- [Setup, commands, and troubleshooting](https://github.com/naosurobot-crypto/rdk-challenge-2026)
+- [Public demo release](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/tag/v1.0.0) / [download video](https://github.com/naosurobot-crypto/rdk-challenge-2026/releases/download/v1.0.0/POCHAKEN_Stage3_v6_JP.mov)
+- [Source repository and README](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken)
+- [Python source](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken/src) and [microcontroller firmware](https://github.com/naosurobot-crypto/rdk-challenge-2026/tree/main/pochaken/firmware)
+- [Quick Start: setup, launch, stop and recovery](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/quick-start.md)
+- [Architecture, interfaces, calibration and timing](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/architecture.md)
+- [Benchmark table and measurement caveats](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/benchmark.md)
+- [Raw model benchmark](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/logs/pochaken_bpu_benchmark.log), [BPU utilization](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/logs/pochaken_bpu_usage.log), [ROS 2 frequency](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/logs/pochaken_person_topic_hz.log)
+- [Integrated tail log](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/logs/pochaken_serial.log) and [expression log](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/logs/pochaken_expression.log)
+- [Safety, known issues and recovery](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/safety-and-recovery.md)
+- [Apache-2.0 license](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/LICENSE) and [third-party notices](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/pochaken/docs/licenses.md)
+- [Community challenge thread](https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298) (final announcement to follow)
 
 ## Known Limitations and Safety
 
-This is an unmodified sample demonstration, not an integrated moving robot. No actuator was used. BPU acceleration, performance, and broader detection accuracy have not been verified.
+This is a supervised stationary prototype, not a commercial toy or safety-rated or security system. Stale perception and command timeouts request stop/idle; both MCUs implement communication watchdogs. Actual worst-case stop latency, repeated cold starts, power headroom, thermal endurance and clean-install reproduction have not been established. The fabric must remain clear of ventilation and moving parts. Follow the documented safe stop and shutdown procedures; isolate actuator power safely if unexpected motion occurs.
+
+Owner recognition is a local CPU experiment with empirical thresholds, not a validated security feature. Real non-owner accuracy and liveness have not been tested. The warning expression in the video is manually demonstrated; it does not establish automatic stranger recognition. The continuous robot footage and separately captured BPU logs are not a synchronized measurement. The standalone startup mechanism is documented; the current video does not independently demonstrate a full cold boot. The demo's 910 × 512 resolution is below the preferred 1080p. Model binaries and private face enrollment features are intentionally excluded.
+
+## Previous stages
+
+- Stage 1: [First vision, setup and camera evidence](https://github.com/naosurobot-crypto/rdk-challenge-2026) / [PR #7](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/7).
+- Stage 2: [Original quadruped proposal](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-proposal.md) / [PR #17](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/17).
+- Stage 2 revised: [Stationary companion design](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-stage2-revision.md) / [merged PR #32](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/32).
 
 ---
 
 I agree that this showcase document may be used by the Robotics Dream Keeper Challenge organizers for program promotion, judging, and archives as described in the official README.
-
-
-## Stage 2 — Pochaken: original four-legged companion design (historical)
-
-Pochaken is a proposed small quadruped companion that aims to detect and follow a person. The long-term vision includes conversation and helpful information. Stage 1 bottle recognition used an existing sample; person detection, ROS 2 integration, leg movement and following remain planned, not demonstrated.
-
-The design proposes USB camera input, person detection on the RDK X5, direction and stop decisions, and servo-driven legs. The leg mechanism, servo count, power, size and safe distance/obstacle sensing are not yet selected or validated. Testing starts with a secured leg and stopping checks.
-
-- [Project proposal and tentative measurable targets](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-proposal.md)
-- [System and ROS 2 architecture](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-architecture.md)
-- [Body and leg concept](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-body-concept.svg)
-- [Roadmap](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/ROADMAP.md)
-- [Parts, risks and engineering plan](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-engineering-plan.md)
-- [Stage 2 community post](https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298) (Discord server access required).
-
-## Stage 2 — Pochaken: revised stationary AI companion (December 14, 2026)
-
-The current challenge prototype changes from a walking/following quadruped to a stationary, dog-like AI companion. The original design above is retained as project history. To make the prototype achievable within the available time and mechanical constraints, the revised scope prioritizes perception, interaction, and integrated hardware. Walking and following remain future goals.
-
-- **Perception:** USB camera and RDK X5; BPU-based YOLO person detection in normal mode, or local OpenCV YuNet/SFace face detection and owner matching in a separate owner-recognition mode.
-- **Decision and control:** ROS 2 Humble nodes process perception states and send serial commands to Arduino UNO and M5Stack StopWatch.
-- **Actuation and interaction:** Servo-driven tail, idle/happy/angry facial expressions, greeting and warning sounds. Uncertain or absent faces request idle; stale commands request stop/idle. The unknown-person classification is not a validated security function.
-- **Prototype progress:** Owner interaction, tail movement, display and audio, and computer-independent operation have been demonstrated in development. The four-legged frame is stationary. Repeated cold-start tests, non-owner accuracy, formal safety timing and BPU performance measurements remain to be documented.
-- **Startup:** Linux systemd starts the owner-recognition mode without a connected computer. A display initialization issue was addressed during development; repeatability remains to be verified.
-
-The revised design document includes the data-flow and ROS 2 graph, compute allocation, module timing and failure handling, BOM, proposed measurable targets, risks, and roadmap.
-
-- [Revised Stage 2 design and engineering plan](https://github.com/naosurobot-crypto/rdk-challenge-2026/blob/main/docs/pochaken-stage2-revision.md)
-- [Participant repository](https://github.com/naosurobot-crypto/rdk-challenge-2026)
-- [Stage 2 community thread](https://discord.com/channels/1300358874280230994/1566089489791590702/1575118227002892298) (Discord access required; revised announcement to follow).
-
-This PR updates the Stage 2 scope only. The Stage 3 public demo, reproducible source package and benchmark evidence will be submitted separately. Private face enrollment data will not be published.
