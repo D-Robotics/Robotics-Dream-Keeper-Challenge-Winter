@@ -1,145 +1,195 @@
 # Vision-Guided Desk Sorter: RDK X5 Eyes on a Fairino FR5 Arm
 
 - **Participant:** ZakiePanahipour
-- **Stage completed:** 2
+- **Stage completed:** 3
 - **Repository:** https://github.com/Spnh2000/rdk-x5-dreamkeeper
-- **Proposal:** https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/PROPOSAL.md
-- **Architecture:** https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ARCHITECTURE.md
-- **Engineering plan:** https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ENGINEERING_PLAN.md
-- **Roadmap:** https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/ROADMAP.md
-- **Demo video (Stage 1):** https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/05-yolo-demo.gif
-- **Community post:** https://discord.com/channels/1300358874280230994/1565637529737105498
+- **Demo video:** https://youtu.be/NpMjv79d2dc
+- **Community post:** https://discord.com/channels/1300358874280230994/1565637529737105498/1583430429158154300
 - **License:** GPL-2.0 (the camera driver is derived from the GPL-2.0 Raspberry Pi Linux driver)
+
+![The arm sorting the desk, the camera view with detections, and RViz](https://github.com/Spnh2000/rdk-x5-dreamkeeper/raw/main/docs/stage3/demo.gif)
 
 ## Summary
 
-Industrial arms repeat taught paths well, but a taught path only works when
-every object is always in the same place. To handle objects lying anywhere,
-the arm has to see them, and vision for industrial arms is usually an
-expensive, closed, PC-based product. This project shows that a low-cost
-embedded board riding on the arm can provide the eyes and the decisions.
+Industrial arms repeat taught paths well, but only when every object is
+always in the same place. This project gives a Fairino FR5 collaborative arm
+its own eyes and decisions from a low-cost board on its wrist: an RDK X5 with
+an IMX708 camera. There is no PC in the loop. The users are lab staff and
+makers who want a tidy work area without teaching the robot where things lie.
 
-An RDK X5 and an IMX708 camera are mounted on the wrist of a Fairino FR5
-collaborative arm with a Jodell EPG40-050 electric gripper. The arm surveys a
-table, a YOLOv8 segmentation model on the BPU finds and outlines everyday
-objects (bottles, cups, cutlery, scissors, toothbrushes, bananas), and the
-RDK X5 turns each mask into a table position and grasp angle using the wrist
-pose and a hand-eye calibration. Above each object the camera checks again
-from close up, then the arm grasps it and drops it into the bin for its kind.
-A safety supervisor checks every command before it reaches the arm; a web
-page starts, pauses and stops the run.
+The robot tidies a desk:
 
-Stage 1 delivered the base: a kernel driver ported so the IMX708 works on the
-X5, and YOLOv8n on the BPU at 56 detections/s with 7 ms inference. Stage 2
-adds the proposal, the system and ROS 2 architecture, the compute plan, a
-parts list, five risks with fallbacks, and a dated roadmap to the final demo
-on 15 December. The arm, gripper and mounting are in place and their
-specifications have been checked on site.
+- **Seeing.** Say "start" and it looks at the table. A YOLOv8n-seg model,
+  trained for this project and running on the BPU, finds cups, a banana, two
+  kinds of electronics cases and a ruler. Each mask becomes a position and a
+  grasp on the table, from the hand-eye calibration and the arm's pose.
+- **Planning.** Each pick is planned and every step checked: against the
+  work cell, and with the controller's inverse kinematics.
+- **Picking.** The arm looks again from straight above and plans again. A
+  Jodell gripper grasps the object, and the arm puts it into its bin. It goes
+  on until the table is tidy, trying failed grasps again.
+- **Voice.** Offline voice commands start it, choose a class or stop it. A
+  Bluetooth speaker says what it is doing. The robot starts at power-on.
 
-## Intended User and Scenario
+**Result:**
 
-Lab staff or makers who want a tidy work area without teaching the robot
-every object position, and visitors watching a demonstration. Up to 8
-objects lie at random on a table of about 60 x 80 cm next to the arm; three
-labelled bins stand at fixed positions. The user starts a run from a web page
-and can stop it at any time; the arm's hardware emergency stop always
-overrides the software. Objects the robot cannot classify or grasp stay on
-the table and are listed.
-
-## Capabilities and Innovation
-
-| Layer | Capability |
-|-------|------------|
-| Perception | IMX708 on the wrist at 56 fps; YOLOv8n-seg on the BPU for class, box and mask; position on the table from pixel ray + wrist pose + table plane |
-| Decision | sorting state machine (survey → choose → approach → close-up check → grasp → verify → place); grasp check from the gripper finger position |
-| Actuation | FR5 (controller v3.9.8) commanded over Ethernet with Fairino's official SDK; EPG40-050 gripper (Modbus RTU) through the controller |
-| Safety | software workspace box and minimum height, speed ≤ 250 mm/s, heartbeat with automatic stop, controller collision detection, hardware e-stop |
-
-Compared with a stock demo: a sensor with no X5 support made to work by a
-ported driver; detection closes the loop to an industrial arm; the camera
-moves with the arm (survey from far, correct from close up); masks give the
-grasp angle instead of axis-aligned boxes; no PC in the loop.
-
-## Measurable Stage 3 Targets
-
-Design targets, measured at the final demo over 20 objects placed at random.
-
-| Metric | Target |
-|--------|--------|
-| Detection rate on the BPU, live camera | ≥ 30 fps (Stage 1 measured: 56 fps) |
-| Segmentation latency on the BPU | ≤ 30 ms per frame |
-| Image-to-arm-command latency | ≤ 100 ms |
-| Grasp position error on the table | ≤ 10 mm |
-| Classification accuracy of sorted objects | ≥ 90 % |
-| Objects sorted into the correct bin | ≥ 80 % of 20 |
-| Cycle time per object | ≤ 20 s |
-| Safety | 0 workspace violations; e-stop tested before every session |
+- The segmentation takes 6.0 ms (165 fps) on the BPU.
+- The live pipeline processes every camera frame at 24 fps, 33 ms from frame
+  to detections, with the BPU 20 % busy.
+- The grasp seen from two views agrees within 3.4 mm (median).
+- In the logged runs the robot sorted 27 objects, none into a wrong bin.
+- It moves slowly on purpose, about a minute per object, with a watchdog on
+  every move.
 
 ## Technical Highlights
 
-- **RDK board / image:** D-Robotics RDK X5; RDK OS 3.5.0, Ubuntu 22.04.5, Linux 6.1.83, TogetheROS Humble; mounted on the arm.
-- **AI model and runtime:** YOLOv8n-seg (instance segmentation, 640x640 NV12) on the BPU; Stage 1 YOLOv8n detection measured at 7 ms per frame.
-- **Sensors and actuators:** Arducam IMX708 12 MP over MIPI CSI-2 + I2C (ported V4L2 driver), FR5 joint encoders and TCP pose, gripper finger position; Fairino FR5 6-axis cobot, Jodell EPG40-050 parallel gripper (0–40 mm, 2–50 N).
-- **ROS 2 design:** imx708_cam → segmenter → tracker → localizer → sorter → safety_supervisor → fr5_bridge; custom `sorter_msgs` with a `MoveToPose` action and `Gripper` service; every arm command passes the supervisor.
-- **Compute allocation:** BPU: segmentation (budget ≤ 30 ms, ≤ 60 % load). ISP/VSE: scaling; JPU: JPEG for the web view. CPU: camera, mask decoding, tracking, localisation, state machine, supervisor, SDK (≤ 2 of 8 cores). FR5 controller: kinematics, motion planning, collision detection. No off-board service.
+- **RDK board / image:** D-Robotics RDK X5 on the arm's wrist; RDK OS 3.5.0
+  (Ubuntu 22.04, Linux 6.1.83), TogetheROS Humble 2.5.2, `hobot-dnn` 3.0.4.
+- **AI models and runtime:**
+  - **Instance segmentation on the BPU:** `sorter_v3`, YOLOv8n-seg with
+    5 classes, trained on photos from the wrist camera. Converted to INT8
+    with OpenExplorer 1.2.8 (640x640 NV12) and run with `hobot_dnn`. The
+    masks are decoded in a separate CPU process.
+  - **Speech recognition on the CPU:** Vosk 0.3.45 with a closed grammar
+    of command words.
+  - **Spoken replies:** prepared offline with Piper.
+- **Sensors and actuators:**
+  - IMX708 12 MP camera over MIPI CSI-2 + I2C (driver ported in Stage 1).
+  - The FR5 state stream at 20 Hz: joints, pose, errors, gripper position
+    and faults.
+  - A USB microphone.
+  - The Fairino FR5 6-axis cobot over Ethernet (Fairino SDK).
+  - The Jodell EPG40-050 gripper, through the controller.
+  - A JBL GO 2 speaker over Bluetooth.
+- **ROS 2 design:** one launch file starts the camera, segmenter, sorter
+  (tracking, table positions, grasps), arm state, arm bridge (pick plans,
+  checks, IK) and the voice and speaker nodes. The runner `pick_run` drives
+  the arm and publishes what it does for the speaker. The topics are
+  `ai_msgs/PerceptionTargets` for detections and objects, and JSON on
+  `std_msgs/String` for state, plans, commands and events. RViz on a laptop
+  shows the arm, the scene and the camera picture.
+- **Multi-sensor timing:**
+  - Positions come only from frames taken after the arm has stood still for
+    0.1 s, with a fresh arm state, so the camera and the arm need no tight
+    synchronisation.
+  - While the speaker talks, the voice node ignores every word except
+    "stop", so the robot does not react to its own voice.
+- **Concurrent workloads:** all of these run on the board during a sort:
+  - segmentation on the BPU;
+  - mask decoding, tracking, positions and grasp planning on the CPU;
+  - IK checks with the controller;
+  - the arm state stream;
+  - speech recognition;
+  - speech output.
+- **BPU evidence and performance:** `hrt_model_exec perf` 6.03 ms and
+  165.2 fps; `hrut_somstatus` shows `bpu0` at 75 % during the test. In the
+  live pipeline the BPU is busy 20 % at 24 fps (8.1 ms per frame). Camera,
+  segmentation and sorter use about 2.7 of the 8 CPU cores with 7 objects in
+  view.
 
-## System Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  CAM["IMX708 on the wrist"] -- "MIPI CSI-2" --> CAMN["imx708_cam"]
-  CAMN -- "/image_yolo 640x640" --> SEG["segmenter<br/>YOLOv8n-seg on BPU"]
-  SEG -- "/perception/detections" --> TRK["tracker"]
-  TRK -- "/perception/tracks" --> LOC["localizer<br/>pixel → table"]
-  BR["fr5_bridge<br/>Fairino SDK"] -- "/fr5/state" --> LOC
-  LOC -- "/sorter/objects" --> SORT["sorter<br/>state machine"]
-  SORT == "move / gripper requests" ==> SAFE["safety supervisor"]
-  SAFE == "approved requests" ==> BR
-  BR -- "Ethernet" --> CTRL["FR5 controller"]
-  CTRL --> ARM["FR5 arm"]
-  CTRL -- "Modbus RTU" --> GRIP["EPG40-050 gripper"]
-  SORT -- "/sorter/status" --> WEB["web page"]
-  WEB == "/sorter/command" ==> SORT
+  CAM["IMX708 on the wrist"] --> CN["imx708_cam"]
+  CN -- "1920x1080 NV12" --> SEG["segmenter<br/>YOLOv8n-seg on the BPU"]
+  SEG -- "/perception/detections" --> SOR["sorter<br/>table positions, grasps"]
+  ST["fr5_state<br/>arm state"] --> SOR
+  SOR --> BR["fr5_bridge<br/>pick plan, checks, IK"]
+  BR --> RUN["pick_run<br/>moves, watchdog"]
+  MIC["USB microphone"] --> VO["voice<br/>Vosk"]
+  VO -- "/voice/command" --> RUN
+  RUN -- "/pick_run/event" --> SPK["speaker<br/>JBL GO 2, Bluetooth"]
+  RUN -- "MoveL, gripper" --> FR5["FR5 controller<br/>+ Jodell gripper"]
+  FR5 -- "state stream" --> ST
 ```
 
-The RDK X5 runs the camera, the AI and all decisions; the FR5 controller
-plans and executes every motion. Positions are computed only from images
-taken while the arm stands still, which avoids tight camera-to-arm time
-synchronisation. Full module table, topic and service tables with message
-types and rates, and the calibration plan are in
+The RDK X5 runs the camera, the AI and every decision. The FR5 controller
+executes each checked straight-line move. A pick has these steps: look, plan
+again from above, open, above, down, close, lift, to the bin, release and
+home. The bridge checks every step before the first move:
+
+- the work-cell box;
+- travel heights above the bin walls and the tallest object;
+- the fingertips above the table;
+- the controller's IK, sampled every 20 mm.
+
+During each move the runner's watchdog stops the arm on errors, a stale
+state, overspeed, path deviation or the table getting too close. Details:
 [ARCHITECTURE.md](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ARCHITECTURE.md).
 
-## Engineering Plan
+## Results Against the Stage 2 Targets
 
-The arm, gripper, RDK X5, camera, network equipment and 3D-printed mounts are
-in hand; only the sorting bins and a printed ChArUco calibration board
-remain (about 15 EUR). The top five risks are grasp position error, the
-segmentation model, limited arm time, hardware on the moving arm, and unsafe
-motion; each has a trigger, mitigation and fallback in
-[ENGINEERING_PLAN.md](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ENGINEERING_PLAN.md).
-Arm access is a few sessions per week, so the
-[ROADMAP.md](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/ROADMAP.md)
-gives each of seven arm sessions one fixed goal and develops the rest off the
-arm with a mock arm and recorded camera data: M1 perception + arm connection
-(3 Dec), M2 one object sorted end to end (10 Dec), M3 benchmarks, demo video
-and submission (15 Dec).
+| Metric | Target | Measured |
+|--------|--------|----------|
+| Segmentation rate on the BPU | ≥ 30 fps | 165 fps (model); 24 fps in the pipeline, every camera frame |
+| Image to arm command | ≤ 100 ms | 33 ms camera → detections (median, p95 66 ms) |
+| Grasp position error | ≤ 10 mm | two views agree within 3.4 mm (median), 28 of 31 within 5.7 mm; calibration 0.46 mm on held-out views |
+| Objects in the correct bin | ≥ 80 % of 20 | preliminary: 27 of 37 attempts (73 %) not halted by a since-fixed bug or the operator; no wrong bin |
+| Time per object | ≤ 20 s | 58 s (median): missed on purpose, the arm runs at low speed for safety |
+
+Changes from the Stage 2 plan:
+
+- **Objects:** five custom classes and four bins.
+- **Control:** voice and a speaker instead of a web page; the browser view
+  stays for watching.
+- **Safety supervisor:** split into the bridge's checks before a move and
+  the runner's watchdog during it.
+- **Messages:** JSON on standard messages instead of custom ones.
 
 ## Links and Evidence
 
-- Stage 2 design: [proposal](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/PROPOSAL.md), [architecture](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ARCHITECTURE.md), [engineering plan](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ENGINEERING_PLAN.md), [roadmap](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/ROADMAP.md)
-- Stage 1 flash and SSH: https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/01-flash.png, https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/02-ssh.png
-- Stage 1 sensor (MIPI CSI-2 + I2C, ROS 2 node): https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/04-sensor.log, https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/04-camera-frame.jpg
-- Stage 1 AI on the BPU: https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/05-yolo-browser.png, https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/05-yolo-detections.jpg
-- Stage 1 benchmarks: https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage1/05-yolo.log
-- Documentation (setup, commands, dependencies, troubleshooting): https://github.com/Spnh2000/rdk-x5-dreamkeeper#readme
+| # | Stage 3 deliverable | Evidence |
+|---|---------------------|----------|
+| 1 | Demo video | https://youtu.be/NpMjv79d2dc |
+| 2 | Source repository | [README](https://github.com/Spnh2000/rdk-x5-dreamkeeper#readme): [Quick Start](https://github.com/Spnh2000/rdk-x5-dreamkeeper#quick-start) (clone, dependencies, launch, stop, recovery), [safety](https://github.com/Spnh2000/rdk-x5-dreamkeeper#safety), [pinned versions](https://github.com/Spnh2000/rdk-x5-dreamkeeper#software-versions), [GPL-2.0 license](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/LICENSE) |
+| 3 | Technical documentation | [architecture and interfaces](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ARCHITECTURE.md), [calibration](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/camera-calibration.md), [safety, known issues, recovery](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/safety-and-recovery.md), [vision pipeline](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/sorter-node.md), [arm bridge and sorting loop](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/arm-bridge.md), [model training and conversion](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/sorter-v1-model.md), [speaker and voice](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/speaker.md) |
+| 4 | Benchmark evidence | [benchmarks.md](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/benchmarks.md), [BPU log](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/benchmark-bpu.log) (`model_info`, `perf`, `hrut_somstatus`), [live pipeline log](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage3/benchmark-live-segmenter.log) |
+| 5 | Community post | https://discord.com/channels/1300358874280230994/1565637529737105498/1583430429158154300 |
+
+Earlier stages:
+
+- **Stage 2:** the design
+  ([proposal](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/PROPOSAL.md),
+  [engineering plan](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/docs/stage2/ENGINEERING_PLAN.md),
+  [roadmap](https://github.com/Spnh2000/rdk-x5-dreamkeeper/blob/main/ROADMAP.md)).
+- **Stage 1:** the IMX708 driver and YOLO on the BPU
+  ([evidence](https://github.com/Spnh2000/rdk-x5-dreamkeeper#stage-1-evidence)).
 
 ## Known Limitations and Safety
 
-- Stage 2 is a design: the Stage 3 targets above are not yet measured. The segmentation latency on the BPU is the first measurement planned.
-- One camera without depth: objects must lie flat on the known table plane, not stacked; the gripper needs a grasp point narrower than about 38 mm and objects under 0.8 kg.
-- The ISP tuning is borrowed from the IMX477, and the sensor can lock its I2C bus (power-cycle recovery is documented).
-- The FR5 is a real industrial arm in a shared workplace: collaborative mode at ≤ 250 mm/s, the controller's collision detection, a software workspace box and minimum height, a heartbeat that stops the arm when the RDK X5 goes silent, the hardware e-stop tested before every session, and a person always present.
-- Published images show objects only; no faces, Wi-Fi passwords, tokens, keys, device serials or network addresses.
+**Limitations:**
+
+- **Object classes.** The model knows only its five classes. Anything else
+  on the table is not seen and is not treated as an obstacle, so the table
+  is kept clear of other things.
+- **One camera without depth.** Objects lie on the known table plane, with
+  a known height per class.
+- **Most common failure.** An object at the edge of the home view may not be
+  detected again from above. The arm goes home and tries again, up to
+  3 times per object.
+- **Speed.** About a minute per object, against a target of 20 s: the speed
+  limits are set for safety.
+- **Frames.** Tool 1 and work object 1 must be active on the pendant. The
+  software refuses to move or teach with any other.
+
+**Safety:**
+
+- **People.** An operator stands at the FR5's emergency stop whenever the
+  arm is enabled. The voice command "stop" halts the arm mid-move.
+- **Speeds.** The global speed is at most 25 %, each move at most 30 % of
+  that, and the tool at most 350 mm/s; moves run at about 50–80 mm/s.
+- **Checks before each move:** the work-cell box, the fingertips at least
+  5 mm above the table, and IK with no wrist flip or singularity.
+- **Watchdog during each move:** see Architecture above. It also reacts to
+  a dropped object.
+- **Warnings.** A beep before every move, and spoken warnings.
+- **Hands off the controller.** The software never changes the mode,
+  enables the arm or clears errors.
+- **If the board itself failed during a move,** its watchdog could no
+  longer stop the arm; the emergency stop is the backstop.
+- **Repository images** show objects only. The controller's network address
+  is kept out of the repository.
 
 ---
 
