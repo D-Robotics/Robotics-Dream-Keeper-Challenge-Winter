@@ -1,72 +1,115 @@
-# A Countertop AI Assistant for Everyday Chinese Cooking
+# XiaoChu — Bilingual Chinese Cooking Assistant
 
 - **Participant:** Linhao Zhou ([LinhaoZhou666](https://github.com/LinhaoZhou666))
-- **Stage completed:** 2 — Build (system design)
-- **Repository:** [RDK X5 Winter Challenge](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge)
-- **Demo evidence:** [Stereo camera preview][stereo] · [Live person detection on the X5][person]
-- **Community post:** [My Winter Challenge thread on Discord][thread]
-- **License:** No project license declared yet.
+- **Stage:** 3 — Launch
+- **Repository:** [XiaoChu on GitHub](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge)
+- **Demo:** [English](https://youtu.be/VlFtFobOesE) · [Chinese](https://youtu.be/h8rdGSQt-X4)
+- **Community:** [Discord project thread](https://discord.com/channels/1300358874280230994/1580587445320159262)
+- **License:** Apache-2.0
 
 ## Summary
 
-My roommate in Germany once had trouble telling light soy sauce from dark soy sauce. It made me think about the other decisions a recipe leaves to the cook. If I have already sliced 500 g of pork and the recipe calls for 300 g, how much vinegar should I pour into the sauce?
+XiaoChu is a bilingual AI cooking assistant developed on the RDK X5 to make everyday Chinese cooking more accessible.
 
-I designed a countertop assistant for people learning to cook Chinese food. The cook can ask what goes into Kung Pao chicken or just what goes into the sauce for yuxiang pork. Once the cook chooses a dish, the assistant will use the weight of one main ingredient to calculate the quantities. For the pork sauce, I plan to use a camera to read my kitchen scale and give spoken cues as I pour. If I say the dish was too sour, the assistant should suggest less vinegar next time and let me decide.
+The idea came from my experience living in Germany, where I noticed that people unfamiliar with Chinese cuisine often struggle to distinguish seasonings and follow recipes.
 
-In Stage 1, I ran a live stereo preview and detected a person on the RDK X5. In Stage 2, I designed the cooking workflow, ROS 2 interfaces and test plan. I will test the timing of the spoken stop cue by pouring water before I try it with vinegar.
+## Main Features
+
+- 30 built-in Chinese recipes
+- English and Mandarin voice interaction
+- Ingredient quantity adjustment
+- Step-by-step cooking guidance and voice-controlled timers
+- Personalized taste preferences
+- Online AI recipe consultation via DeepSeek
+- BPU-accelerated seasoning recognition
 
 ## Technical Highlights
 
-- **RDK board / image:** RDK X5 running RDKOS 3.5.0 Desktop on microSD. I connected from Windows over Wi-Fi using SSH.
-- **AI model and runtime:** I ran YOLOv8n with the supplied ROS 2 Humble example on the left camera stream. For the scale, I plan to crop the display on the CPU and run a digit recognition model on the X5 BPU.
-- **Sensors and actuators:** GS130W stereo camera over MIPI CSI-2, wired earphone microphone and a Bluetooth speaker for spoken prompts. The cook presses tare on a battery-powered scale and controls the pour.
-- **ROS 2 design:** The scale reader will subscribe to `/image_left_raw`. The cooking guide will combine timestamped readings with voice requests, keep track of the current step and give stop cues priority over longer explanations.
-- **BPU evidence and performance:** The [Stage 1 log][detector] shows person detection. I still need to measure BPU inference time and the scale update rate while the microphone is active.
+- **Platform:** RDK X5, RDKOS 3.5.0, ROS 2 Humble and Python 3.10.
+- **Computer vision:** PP-OCRv3 detection and recognition models running on the BPU via HBM Runtime.
+- **Speech interaction:** Silero VAD, SenseVoice-Small INT8 and Matcha/Vocos running locally on the CPU.
+- **Hardware:** GS130W stereo camera, microphone and Bluetooth speaker.
+- **Recognition stability:** Local keyword matching and multi-frame confirmation.
+- **System communication:** ROS 2 image stream and local Unix socket communication between the vision and voice services.
 
 ## Architecture
 
-[User workflow, data flow and ROS 2 node graph][architecture]
+```mermaid
+flowchart LR
+    subgraph Voice["Voice Interaction"]
+        A[Microphone] --> B[Local VAD and ASR]
+    end
 
-If a hand blocks the digits, the guide will ask the cook to pause. After the reading settles, the guide can confirm the amount. During cooking, a question or a request to repeat an instruction should leave the cook on the same step. The cook confirms when a timed step begins. Confirmed preferences are stored locally for future sessions.
+    subgraph Vision["Visual Recognition"]
+        C[GS130W Camera] --> D[ROS 2 Image Stream]
+        D --> E[Image Preprocessing]
+        E --> F[BPU PP-OCRv3]
+        F --> G[Seasoning Matching and Voting]
+    end
 
-## Links and Evidence
+    B --> H[Voice Controller]
+    G -->|Local Unix Socket| H
+
+    subgraph Cooking["Cooking Intelligence"]
+        I[30 Local Recipes]
+        J[Quantity Calculation and Cooking Guidance]
+        K[Optional DeepSeek API]
+        I --> J
+    end
+
+    H <--> J
+    H <--> K
+    H --> L[Local TTS]
+    L --> M[Speaker]
+
+    classDef voice fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef vision fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef cooking fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef control fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class A,B,L,M voice
+    class C,D,E,F,G vision
+    class I,J,K cooking
+    class H control
+```
+
+## Performance
+
+| Metric | Recorded Result |
+|---|---:|
+| Mean camera capture rate | 16.14 FPS |
+| Mean reported OCR pipeline latency | 931.8 ms |
+| Mean BPU utilization | 31.8% |
+| Mean English voice response time | 2.30 s |
+| Mean Chinese voice response time | 2.56 s |
+| Bilingual recipe workflow tests passed | 60 |
+| Seasoning recognition rule tests passed | 17 |
+
+Performance figures are based on recorded operation on the RDK X5. The functional tests were conducted offline. Detailed measurements and testing limitations are included in the benchmark report.
+
+## Project Progress
 
 ### Stage 1 — Ignite
 
-- [x] [RDK Studio flashing result][flash] and [SSH session][ssh]
-- [x] [Live views from both cameras][stereo]
-- [x] [Person detection][person] and [terminal output][detector]
-- [x] [Setup notes and launch commands][setup]
-- [x] [Stage 1 Discord update][stage1]
+- [Board setup and camera preview](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/stereo-preview.png)
+- [Live person detection](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/live-person.png)
 
 ### Stage 2 — Build
 
-- [x] [Project proposal and test targets][proposal]
-- [x] [System architecture and compute allocation][architecture]
-- [x] [Engineering plan, hardware list and risks][plan]
-- [x] [Development roadmap][roadmap]
-- [x] [Stage 2 Discord update][stage2]
+- [Project proposal](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Proposal-EN.md)
+- [System architecture](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Architecture.md)
+- [Engineering plan](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Engineering-Plan.md)
 
-**Planned benchmarks.** I will compare 20 stable camera readings with the scale display, aiming for at least 18 exact matches. In 10 pours targeting 20 g of water, my goal is for at least 8 to settle between 18 and 22 g. I will measure the delay from the camera frame to the audible cue.
+### Stage 3 — Launch
 
-## Known Limitations and Safety
+- [Final source code](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/tree/main/XiaoChu_Stage3)
+- [Technical documentation and Quick Start](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/tree/main/XiaoChu_Stage3/docs)
+- [Benchmark and test evidence](https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/tree/main/XiaoChu_Stage3/evidence)
 
-My scale looks blue from directly above, so I need to test an angled view with a bowl and a moving hand in the frame. The cook can read the weight aloud if the digits are unclear. Bottle labels and loose spices are later recognition experiments. The cook remains responsible for ingredient checks, heat and timing decisions. The assistant does not control the stove.
+## Limitations
+
+Automatic weighing was explored during development but was not integrated into the final prototype. XiaoChu provides cooking guidance, while physical cooking operations remain under the user's control.
 
 ---
 
 I agree that this showcase document may be used by the Robotics Dream Keeper Challenge organizers for program promotion, judging, and archives as described in the official README.
-
-[thread]: https://discord.com/channels/1300358874280230994/1580587445320159262
-[flash]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/flash-complete.png
-[ssh]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/ssh-camera-topics.png
-[stereo]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/stereo-preview.png
-[person]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/live-person.png
-[detector]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/evidence/yolo-terminal.png
-[setup]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/README.md
-[proposal]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Proposal-EN.md
-[architecture]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Architecture.md
-[plan]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/Stage2-Engineering-Plan.md
-[roadmap]: https://github.com/LinhaoZhou666/rdk-x5-winter-challenge/blob/main/ROADMAP.md
-[stage1]: https://discord.com/channels/1300358874280230994/1580587445320159262/1580961750793199770
-[stage2]: https://discord.com/channels/1300358874280230994/1580587445320159262/1581384290636144661
