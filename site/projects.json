@@ -1,0 +1,82 @@
+{
+  "OmGajjar-Project-RDKX5-StereoYOLO.md": {
+    "title": "Parallax", "cover": "parallax.jpg",
+    "tagline": "Closed-loop autonomous driving, with one RDK X5 driving a simulated car.",
+    "result": "21 of 21 scenarios passed with the board in the loop"
+  },
+  "ZakiePanahipour-Project-RDKX5-IMX708-YOLO.md": {
+    "title": "Vision-Guided Desk Sorter", "cover": "desk-sorter.jpg",
+    "tagline": "Gives a Fairino FR5 arm its own eyes, so it can tidy a desk by itself.",
+    "result": "27 objects sorted in logged runs, none into a wrong bin"
+  },
+  "ApiluckNoppkun-Project-ServiceRobotNav.md": {
+    "title": "LULU Service Robot", "cover": "lulu.jpg",
+    "tagline": "A mecanum home robot you direct by speaking everyday Thai into your phone.",
+    "result": "7 of 9 voice-navigation trials reached the target"
+  },
+  "Mayu-Project-FirstVision.md": {
+    "title": "POCHAKEN", "cover": "pochaken.jpg",
+    "tagline": "A handmade, dog-inspired companion that answers with its tail, eyes and sound.",
+    "result": "51.4 FPS model-only person detection on the BPU"
+  },
+  "Sorawit-Project-GuardianBot.md": {
+    "title": "GuardianBot", "cover": "guardianbot.jpg",
+    "tagline": "A perception prototype for supervised indoor inspection, shown on the bench.",
+    "result": "Two YOLO11n modes run live at 7.1 and 7.4 FPS"
+  },
+  "Rshi-Project-RDKX5-YOLO.md": {
+    "title": "RDK Edge Guardian", "cover": "edge-guardian.jpg",
+    "tagline": "A local visual assistant that alerts when an object stays in view too long.",
+    "result": "27,014 frames in a 30-minute run at about 15 FPS"
+  },
+  "LinhaoZhou-Project-ChineseCookingAssistant.md": {
+    "title": "XiaoChu", "cover": "xiaochu.jpg",
+    "tagline": "A bilingual cooking assistant that reads seasoning labels and talks you through a recipe.",
+    "result": "30 built-in recipes, in English and Mandarin"
+  },
+  "147qaz258-ead-Project-AURA-X5.md": {
+    "title": "AURA-X5", "cover": "aura-x5.jpg",
+    "tagline": "A desktop co-pilot that moves vision and safety checks off the host computer."
+  },
+  "AnshPal-Project-ReachyMiniX5.md": {
+    "title": "Reachy Mini on RDK X5",
+    "tagline": "A replica of the Reachy Mini desk robot, rebuilt with hobby servos and an RDK X5."
+  },
+  "AyeshaQureshi-Project-SpotMicroPlant.md": {
+    "title": "SpotMicro-Plant", "cover": "spotmicro.jpg",
+    "tagline": "A low-cost robot dog that inspects crops for smallholder farmers in Sindh."
+  },
+  "Bheesha-Project-RoomOrganizer.md": {
+    "title": "Autonomous Room Organizer",
+    "tagline": "A mobile robot designed to collect clothes and toy balls and sort them into baskets."
+  },
+  "ButeraBeni-Project-RDKX5-AutonomousDrone.md": {
+    "title": "Lawn Scout", "cover": "lawn-scout.jpg",
+    "tagline": "Finds dry grass and bare soil using AI on drone hardware, with no internet."
+  },
+  "JonathanAdoo-Project-Elf101.md": {
+    "title": "Elf-101", "cover": "elf-101.jpg",
+    "tagline": "An SO-101 arm that packs Christmas hampers and pauses when a hand comes near."
+  },
+  "Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md": {
+    "title": "A.Q.A.R", "cover": "aqar.jpg",
+    "tagline": "A 12-DOF assistive quadruped with lidar and a camera.",
+    "replaces": ["Mark-Project-rdk-x5-stage1-demo.md"]
+  },
+  "MohdRazif-Project-LakeRover.md": {
+    "title": "LakeRover", "cover": "lakerover.jpg",
+    "tagline": "A rover designed to collect geotagged water samples from Malaysian lakes."
+  },
+  "OngWeiZheng-Project-LuoxRobotLamp.md": {
+    "title": "Luox Robot Lamp", "cover": "luox.jpg",
+    "tagline": "A desk lamp that notices when you drift to your phone, and shakes its head."
+  },
+  "Shu-Project-HomeCourtRobot.md": {
+    "title": "Home Court Robot", "cover": "home-court.jpg",
+    "tagline": "A walking judge for a parent and child courtroom game."
+  },
+  "YoshihitoKondoh-Project-SekkenRoverMuse.md": {
+    "title": "Sekken Rover Muse",
+    "tagline": "Gives a personal AI agent a body on a two-wheel balancing robot."
+  }
+}

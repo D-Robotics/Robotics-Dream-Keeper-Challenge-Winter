@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics Dream Keeper Challenge 2026 Winter</title>
+<meta name="description" content="Progress and participant projects from the D-Robotics Robotics Dream Keeper Challenge, 2026 Winter, built on RDK X5.">
+<meta property="og:title" content="Robotics Dream Keeper Challenge 2026 Winter">
+<meta property="og:description" content="{{TOTAL}} robotics and AI projects built on RDK X5.">
+<meta property="og:image" content="https://d-robotics.github.io/Robotics-Dream-Keeper-Challenge-Winter/hero.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a href="https://en.d-robotics.cc/"><img src="logo.png" alt="D-Robotics" width="373" height="78"></a>
+    <nav aria-label="Main">
+      <a href="#progress">Progress</a>
+      <a href="#projects">Projects</a>
+      <a href="#summer">Summer</a>
+      <a href="#awards">Awards</a>
+      <a href="https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <h1>Robotics Dream Keeper Challenge</h1>
+      <p class="season">2026 Winter</p>
+      <p class="lede">Builders around the world take one RDK X5 from first boot to a working robot.</p>
+      <p class="actions"><a class="button" href="#projects">See the projects</a><a href="https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter#readme">Read the rules</a></p>
+    </div>
+    <img src="hero.jpg" alt="Challenge key visual: a snow-capped block robot with an RDK chip" width="990" height="1060">
+  </section>
+
+  <section id="progress" class="wrap">
+    <h2 id="now">Judging runs through December 31</h2>
+    <ol class="dates">
+      <li data-from="2026-09-30" data-to="2026-10-31" data-now="Registration is open"><time>Sep 30 – Oct 31</time><b>Registration</b></li>
+      <li data-from="2026-11-01" data-to="2026-11-10" data-now="Stage 1 is under way"><time>Nov 1 – 10</time><b>Stage 1: Ignite</b></li>
+      <li data-from="2026-11-11" data-to="2026-11-26" data-now="Stage 2 is under way"><time>Nov 11 – 26</time><b>Stage 2: Build</b></li>
+      <li data-from="2026-11-27" data-to="2026-12-15" data-now="Stage 3 is under way"><time>Nov 27 – Dec 15</time><b>Stage 3: Launch</b></li>
+      <li data-from="2026-12-16" data-to="2026-12-31" data-now="Judging runs through December 31"><time>Dec 16 – 31</time><b>Judging</b></li>
+      <li data-from="2027-01-07" data-to="2027-01-07" data-now="Show &amp; Tell is today"><time>Jan 7, 2027</time><b>Show &amp; Tell</b></li>
+    </ol>
+    <dl class="funnel" style="--total:{{TOTAL}}">
+      <div style="--n:{{S1}}"><dt><b>Ignite</b> Board running, first on-device AI task</dt><dd>{{S1}}</dd></div>
+      <div style="--n:{{S2}}"><dt><b>Build</b> Robot designed and planned</dt><dd>{{S2}}</dd></div>
+      <div style="--n:{{S3}}"><dt><b>Launch</b> Final project and demo submitted</dt><dd>{{S3}}</dd></div>
+    </dl>
+    <p class="note">Projects that have submitted each stage, out of {{TOTAL}} merged. Stages are as stated by participants; final results follow judging.</p>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <div class="filter" role="group" aria-label="Filter by stage" hidden>
+        <button type="button" data-stage="" aria-pressed="true">All <span>{{TOTAL}}</span></button>
+        <button type="button" data-stage="3" aria-pressed="false">Stage 3 <span>{{ONLY3}}</span></button>
+        <button type="button" data-stage="2" aria-pressed="false">Stage 2 <span>{{ONLY2}}</span></button>
+        <button type="button" data-stage="1" aria-pressed="false">Stage 1 <span>{{ONLY1}}</span></button>
+      </div>
+    </div>
+    <ul class="grid">
+{{CARDS}}
+    </ul>
+    {{REVIEW}}
+    <p class="note">Listed by stage, then alphabetically. This is not a ranking. Results are reported by participants.</p>
+  </section>
+
+  <section id="summer" class="wrap">
+    <h2>From the 2026 Summer season</h2>
+    <p class="lede">{{SUMMER_TOTAL}} entries from last season, led by its three TOP Creators.</p>
+    <ul class="grid">
+{{SUMMER_TOP}}
+    </ul>
+    <ul class="grid small">
+{{SUMMER_MORE}}
+    </ul>
+    <p class="more"><a href="https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge/blob/develop/SHOWCASE.md">2026 Summer project wall</a></p>
+  </section>
+
+  <section id="awards" class="wrap">
+    <h2>Awards</h2>
+    <p class="lede">Winners are announced at Show &amp; Tell on January 7, 2027.</p>
+    <dl class="awards">
+      <div><dt>TOP Creator</dt><dd>Three winners, USD 1,000 each. Judged on completeness, technical difficulty, innovation, community contribution and ecosystem impact.</dd></div>
+      <div><dt>TOP Voice</dt><dd>Three winners, USD 500 each: a Writer, a Producer and an Influencer, chosen from the RDK Advocators.</dd></div>
+      <div><dt>RDK Creator</dt><dd>USD 150, a medal and an e-certificate for everyone who completes all three stages.</dd></div>
+    </dl>
+    <p><a href="https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/awards.md">Award rules and eligibility</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Organized by D-Robotics</p>
+    <nav aria-label="Resources">
+      <a href="https://discord.gg/ydVxBpz3vP">Discord</a>
+      <a href="https://developer.d-robotics.cc/en/documentation">Documentation</a>
+      <a href="https://github.com/D-Robotics/rdk_model_zoo">Model Zoo</a>
+      <a href="mailto:developer@d-robotics.cc">Contact</a>
+    </nav>
+    <p class="note">Project images belong to their creators.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

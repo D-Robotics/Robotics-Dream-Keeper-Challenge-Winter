@@ -4,3 +4,6 @@ Desktop.ini
 .idea/
 .vscode/
 *.log
+
+# Built site
+_site/

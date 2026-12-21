@@ -1,0 +1,37 @@
+name: Publish challenge site
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/**", "site/**", "scripts/build_site.py", ".github/workflows/pages.yml"]
+  schedule:
+    - cron: "17 */6 * * *" # refreshes the count of open submissions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/build_site.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
