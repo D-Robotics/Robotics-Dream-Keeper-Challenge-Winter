@@ -28,9 +28,9 @@ The board arrived on Dec 14 and was brought up the next day.
 | Network + SSH | Wi-Fi, SSH from a laptop; system updated, 2 GB swap added | [SSH](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_ssh.png) |
 | Camera | RDK X5 camera module on MIPI, 960×544 NV12 at 30 FPS, viewed in the TogetheROS web display | [Camera](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_camera.png) |
 | YOLO on the BPU | Stock YOLO11m from the RDK Model Zoo via `dnn_node_example`, live on the camera at 30 FPS | [Detections](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_bpu.png), [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt) |
-| BPU timing | 40–59 ms inference per frame and a 30 FPS detection pipeline while cool | [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt), [`hrt_model_exec perf`](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_hrt_perf.txt) |
+| BPU timing (Dec 18, with heatsink + fan) | YOLO11m via `hrt_model_exec perf`: **40.4 ms average, 24.7 FPS** on 1 thread; **31.3 FPS** on 2 threads; board at 47.6 °C | [perf output](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_hrt_perf.txt), [node log](https://github.com/adoodevv/elf101/blob/main/docs/evidence/stage1_yolo_log.txt) |
 
-**Finding: cooling.** With no heatsink or fan, the board reached 91.4 °C within a minute of running YOLO11m. It then throttled: inference rose to 180–199 ms per frame, detection dropped to about 20 FPS and the CPU clock fell from 1.5 to 1.2 GHz. The `hrt_model_exec perf` run (97.7 ms average, 45 ms best) was taken in that hot state, so it isn't a benchmark. A heatsink and fan come next, and Stage 3 benchmarks will be measured with cooling. Elf-101 itself uses the much smaller YOLO11n.
+**Finding: measure the BPU with nothing else on it.** On Dec 15 the live YOLO node's inference time jumped from about 50 ms to about 190 ms, and a `hrt_model_exec perf` run gave 97.7 ms. I first blamed heat: with no heatsink or fan the board read 91.4 °C. Re-testing on Dec 18 with a heatsink and fan showed the real cause. The slow stretches began and ended exactly when the perf test started and stopped in a second terminal, because the two programs were sharing the BPU. Cooling brought the board from 91.4 °C down to 47–53 °C under load. With the YOLO node stopped, the same model measures 40.4 ms per frame. Elf-101 runs two models on the BPU on purpose, so Stage 3 will report each model alone and both together. Elf-101 itself uses the much smaller YOLO11n.
 
 ## Technical Highlights
 
@@ -67,7 +67,7 @@ flowchart LR
 ## Known Limitations and Safety
 
 - The board arrived on Dec 14, so Stage 1 follows Stage 2; D-Robotics extended the deadline to Dec 23.
-- The board needs active cooling; without it, it throttles within a minute under YOLO load (see above).
+- Run the board with a heatsink and fan: without them it reached 91.4 °C under YOLO load.
 - Items are kept small and grippable for the parallel gripper's 54 mm opening; a fixed table height is assumed.
 - The stop button is read in software and stops the arm at its next 20 ms control step; a switch in the servo power line is the hardware backup.
 
