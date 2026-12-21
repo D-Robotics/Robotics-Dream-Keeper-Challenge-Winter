@@ -1,0 +1,27 @@
+{
+  "events": [
+    {"start": "2026-12-23T13:00Z", "end": "2026-12-23T14:00Z", "title": "Xmas Robot Show & Tell", "place": "Online", "url": "https://luma.com/f35kw605", "cover": "events/xmas.jpg",
+     "about": "Four community builders show their Christmas robots: a Groot desk companion, a Santa gift dispenser, the Elf-101 hamper packer and a talking hat."},
+    {"start": "2026-12-18T16:00Z", "end": "2026-12-18T18:00Z", "title": "D-Robotics User Group: Kigali Kickoff", "place": "Kigali, Rwanda", "url": "https://luma.com/05hj8ehn"},
+    {"start": "2026-12-10T14:00Z", "end": "2026-12-10T15:00Z", "title": "RDK Challenge Office Hour", "place": "Online", "url": "https://luma.com/o9c79q2c"},
+    {"start": "2026-12-03T14:00Z", "end": "2026-12-03T15:00Z", "title": "Winter Mid-challenge Showcase", "place": "Online", "url": "https://luma.com/1u780wj2"},
+    {"start": "2026-10-29T13:00Z", "end": "2026-10-29T14:00Z", "title": "Pumpkin Robot Show & Tell", "place": "Online", "url": "https://luma.com/mt13rdgj"},
+    {"start": "2026-10-08T14:00Z", "end": "2026-10-08T15:00Z", "title": "RDK Challenge 2026 Winter announcement", "place": "Online", "url": "https://luma.com/yh25y9sa"},
+    {"start": "2026-08-13T14:30Z", "end": "2026-08-13T15:50Z", "title": "2026 Summer Final Roadshow & Awards", "place": "Online", "url": "https://luma.com/si287q1n"},
+    {"start": "2026-07-09T10:00Z", "end": "2026-07-09T12:00Z", "title": "ZODA Happy Hour × D-Robotics Innovators Night at ICML", "place": "Seoul, South Korea", "url": "https://luma.com/1yrpn8vn"}
+  ],
+  "recordings": [
+    {"video": "jZ3hK4dTXDs", "title": "Frontier #3: CHAMP, humanoid loco-manipulation", "date": "Dec 17, 2026", "length": "42 min"},
+    {"video": "qYhcGkXANg4", "title": "Office hour: TOP Voice Award and Stage 2 submission", "date": "Nov 26, 2026", "length": "44 min"},
+    {"video": "rrSQe0oByP4", "title": "Frontier #2: WM-LOCO, predictive visual locomotion", "date": "Nov 19, 2026", "length": "49 min"},
+    {"video": "MLdn6n2zdqM", "title": "Office hour: deploying CLIP photo search on RDK X5", "date": "Nov 12, 2026", "length": "56 min"},
+    {"video": "cyE5Y-44iuE", "title": "Kickoff office hour: build your first robot with RDK X5", "date": "Oct 31, 2026", "length": "27 min"},
+    {"video": "U0W_bf-1uG0", "title": "Frontier #1: Uranus, simulation for embodied AI", "date": "Oct 15, 2026", "length": "38 min"},
+    {"video": "Zw02OTQvs9g", "title": "Summer challengers Show & Tell", "date": "Jul 9, 2026", "length": "59 min"},
+    {"video": "OeQmNpAl62E", "title": "Office hour: run your model on RDK with the OE Toolchain", "date": "Jul 2026", "length": "34 min"},
+    {"video": "bYM3zwHz4jk", "title": "Community tech talk Japan (in Japanese)", "date": "Jun 25, 2026", "length": "36 min"},
+    {"video": "OdpPtMcITDc", "title": "Magicbox: from multimodal perception to robot interaction", "date": "Jun 2026", "length": "33 min"},
+    {"video": "6YKtZG6KZ0Q", "title": "Office hour: RDK Studio connection and Board Agent", "date": "Jun 2026", "length": "37 min"},
+    {"video": "SgEv2FJU4gw", "title": "Summer challenge opening webinar", "date": "Jun 2026", "length": "1 hr 4 min"}
+  ]
+}

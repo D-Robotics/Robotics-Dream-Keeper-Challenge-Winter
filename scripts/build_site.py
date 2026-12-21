@@ -6,7 +6,8 @@
 Stage, creator and links are read from each showcase file. site/projects.json
 adds the short title, tagline, cover image and headline result. A project
 without an entry there still appears, using its own heading and summary.
-site/summer.json holds the finished 2026 Summer season.
+site/summer.json holds the finished 2026 Summer season. site/events.json holds
+events and recordings; an event moves from upcoming to past once it ends.
 """
 import html
 import json
@@ -15,6 +16,7 @@ import re
 import shutil
 import sys
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,6 +117,48 @@ def open_submissions():
         return None
 
 
+def when(stamp):
+    return datetime.strptime(stamp, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+
+
+def day(moment):
+    return f"{moment:%b} {moment.day}, {moment.year}"
+
+
+def load_events():
+    data = json.loads((SITE / "events.json").read_text("utf-8"))
+    now = datetime.now(timezone.utc)
+    upcoming = sorted((e for e in data["events"] if when(e["end"]) > now), key=lambda e: e["start"])
+    past = sorted((e for e in data["events"] if when(e["end"]) <= now), key=lambda e: e["start"], reverse=True)
+    return upcoming, past, data["recordings"]
+
+
+def upcoming_event(e):
+    start = when(e["start"])
+    cover = f'<img src="covers/{esc(e["cover"])}" alt="" loading="lazy">' if e.get("cover") else ""
+    about = f'<p class="tagline">{esc(e["about"])}</p>' if e.get("about") else ""
+    return f"""<article class="next">{cover}<div>
+  <p class="meta">Next event</p>
+  <h3>{esc(e['title'])}</h3>
+  <p class="result">{day(start)}, {start:%H:%M} UTC · {esc(e['place'])}</p>
+  {about}
+  <p class="actions"><a class="button" href="{esc(e['url'])}">Register on Luma</a></p>
+</div></article>"""
+
+
+def past_event(e):
+    return (f'<li><time datetime="{esc(e["start"])}">{day(when(e["start"]))}</time>'
+            f'<a href="{esc(e["url"])}">{esc(e["title"])}</a><span>{esc(e["place"])}</span></li>')
+
+
+def recording(r):
+    return f"""<li class="card"><a class="video" href="https://www.youtube.com/watch?v={esc(r['video'])}">
+  <span class="art"><img src="covers/events/{esc(r['video'])}.jpg" alt="" width="640" height="360" loading="lazy"></span>
+  <span class="meta"><span>{esc(r['date'])}</span><span>{esc(r['length'])}</span></span>
+  <h3>{esc(r['title'])}</h3>
+</a></li>"""
+
+
 def card(p):
     if p["cover"]:
         art = f'<img src="covers/{esc(p["cover"])}" alt="" width="960" height="600" loading="lazy">'
@@ -139,6 +183,7 @@ def main():
     if not projects:
         sys.exit("error: no projects found")
     summer = load_summer()
+    upcoming, past, recordings = load_events()
     review = ""
     if waiting:
         noun = "submission is" if waiting == 1 else "submissions are"
@@ -150,6 +195,9 @@ def main():
         **{f"ONLY{n}": sum(p["stage"] == n for p in projects) for n in (1, 2, 3)},
         "REVIEW": review,
         "CARDS": "\n".join(map(card, projects)),
+        "UPCOMING": "\n".join(map(upcoming_event, upcoming)),
+        "RECORDINGS": "\n".join(map(recording, recordings)),
+        "PAST": "\n".join(map(past_event, past)),
         "SUMMER_TOTAL": len(summer),
         "SUMMER_TOP": "\n".join(card(p) for p in summer if p.get("award")),
         "SUMMER_MORE": "\n".join(card(p) for p in summer if not p.get("award")),
