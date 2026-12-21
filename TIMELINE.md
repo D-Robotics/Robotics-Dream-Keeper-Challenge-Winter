@@ -13,9 +13,9 @@ This is the participant-facing calendar for the **Robotics Dream Keeper Challeng
 | **Nov 11, 2026** | Stage 2 opens | Begin concept, architecture, and planning work |
 | **Nov 26, 2026** | Stage 2 closes | Submit proposal, architecture, BOM, and roadmap |
 | **Nov 27, 2026** | Stage 3 opens | Begin full-system integration and final demo |
-| **Dec 12, 2026** | Final 72-hour window begins | Run the final submission checklist |
-| **Dec 15, 2026** | Stage 3 and final submissions close | Submit project package and showcase PR |
-| **Dec 16–31, 2026** | Judging and candidate showcase | Keep all submitted links accessible |
+| **Dec 28, 2026** | Final 72-hour window begins | Run the final submission checklist |
+| **Dec 31, 2026** | Stage 3 and final submissions close | Submit project package and showcase PR |
+| **Jan 1–6, 2027** | Judging and candidate showcase | Keep all submitted links accessible |
 | **Jan 7, 2027** | Show & Tell / awards livestream | Join the closing event |
 | **By Jan 31, 2027** | Long-tail showcase and case-study closeout | Respond to interview or asset requests if selected |
 
@@ -65,15 +65,15 @@ This is the participant-facing calendar for the **Robotics Dream Keeper Challeng
 - **Nov 20:** Stage 2 deadline reminder campaign.
 - **Nov 26:** Stage 2 closes and the RDK Builder list is prepared for publication.
 
-### November 27–December 15 — Stage 3: Launch Challenge
+### November 27–December 31 — Stage 3: Launch Challenge
 
-- **Nov 27–Dec 10:** final-demo sprint; publish countdowns, selected [Summer Stage 3 examples](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge/blob/develop/SHOWCASE.md), and submission guidance for GitHub repositories and demo videos.
-- **Dec 12–15:** final 72-hour rescue window with FAQ and last-call reminders.
-- **Dec 15:** final submission deadline.
+- **Nov 27–Dec 26:** final-demo sprint; publish countdowns, selected [Summer Stage 3 examples](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge/blob/develop/SHOWCASE.md), and submission guidance for GitHub repositories and demo videos.
+- **Dec 28–31:** final 72-hour rescue window with FAQ and last-call reminders.
+- **Dec 31:** final submission deadline.
 
 ## Phase 3 — Judging and Awards
 
-### December 16–31 — Judging and Candidate Showcase
+### January 1–6, 2027 — Judging and Candidate Showcase
 
 - Review all eligible project packages.
 - Publish one or two candidate project features per day where practical.
