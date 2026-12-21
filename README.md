@@ -2,7 +2,9 @@
 
 # Robotics Dream Keeper Challenge — 2026 Winter
 
-<img src="./assets/poster.png" alt="Robotics Dream Keeper Challenge 2026 Winter" width="720"/>
+<a href="https://d-robotics.github.io/Robotics-Dream-Keeper-Challenge-Winter/"><img src="./assets/poster.png" alt="Robotics Dream Keeper Challenge 2026 Winter" width="720"/></a>
+
+### [See live progress and all projects →](https://d-robotics.github.io/Robotics-Dream-Keeper-Challenge-Winter/)
 
 **Power on. Build. Launch your intelligent robot on RDK X5.**
 
