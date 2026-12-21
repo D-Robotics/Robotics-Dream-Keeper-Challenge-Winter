@@ -90,6 +90,22 @@ section:not(.hero) { padding-block: clamp(72px, 10vw, 136px) 0; }
 .badge { align-self: start; margin-top: 10px; padding: 3px 12px; border-radius: 99px; background: #ffd9ce; font-size: .875rem; font-weight: 500; }
 .more { margin-top: 48px; }
 
+.next { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 40px; align-items: center; margin-top: 48px; padding: 28px; border-radius: 28px; background: var(--panel); }
+.next img { width: 100%; border-radius: 16px; }
+.next .meta { margin: 0 0 8px; }
+.next h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+.next .tagline { max-width: 34em; }
+.next .actions { margin-top: 24px; }
+.sub { margin-top: 72px; }
+.sub + .small { margin-top: 28px; gap: 40px 24px; }
+.video { text-decoration: none; }
+.video:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--orange); }
+.video .art { aspect-ratio: 16 / 9; }
+.video .meta { margin-top: 14px; }
+.past { margin-top: 20px; }
+.past li { display: grid; grid-template-columns: 9em 1fr auto; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.past time, .past span { color: var(--soft); }
+
 #summer .lede, #awards .lede { margin-top: 16px; }
 .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 48px 0 32px; }
 .awards div { background: var(--panel); border-radius: 20px; padding: 28px; }
@@ -113,10 +129,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); }
+  .next { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .past li { grid-template-columns: 1fr auto; }
+  .past a { grid-row: 2; grid-column: 1 / -1; }
   .hero { grid-template-columns: 1fr; gap: 40px; }
   .hero > img { aspect-ratio: 1.15; object-position: 50% 40%; border-radius: 22px; }
   .bar nav { gap: 18px; font-size: .875rem; }
-  .bar nav a:last-child, .bar nav a:nth-child(4) { display: none; }
+  .bar nav a:last-child, .bar nav a:nth-child(4), .bar nav a:nth-child(5) { display: none; }
   .bar img { width: 116px; }
   .funnel { margin-top: 56px; }
   .funnel div { padding: 18px 20px; }
