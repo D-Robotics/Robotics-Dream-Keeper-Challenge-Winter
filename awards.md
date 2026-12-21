@@ -15,7 +15,7 @@ Physical rewards and cash awards are planned for distribution within one month a
 
 ## RDK Advocator
 
-Participants may apply for RDK Advocator recognition by publishing challenge-related content **more than eight times** outside D-Robotics-owned communities during the 45-day competition.
+Participants may apply for RDK Advocator recognition by publishing challenge-related content **more than eight times** outside D-Robotics-owned communities during the competition, **November 1–December 31, 2026**.
 
 Each qualifying item must:
 
