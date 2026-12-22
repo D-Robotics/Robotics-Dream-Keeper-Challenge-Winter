@@ -4,13 +4,13 @@
 - **Stage completed** 2 (Build)
 - **Current submission** Stage 3 Launch stationary perception demo. Both trained YOLO11n modes ran live on the RDK X5 on December 12.
 - **Source repository** [GuardianBot](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter). [Published Stage 3 revision](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/tree/d56b969e7281ae13811d4b33cc5b2a33df0ab462).
-- **Demo** [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214). The main video shows stationary BPU detection with CPU tracking, the two YOLO11n results, a separate ORB-SLAM3 run, the physical prototype, and a labeled browser simulation.
+- **Demo** [Watch the updated GuardianBot demo on GitHub (4:56)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter#stage-3-demo) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214). The main video shows stationary BPU detection with CPU tracking, the two YOLO11n results, a separate ORB-SLAM3 run, the physical prototype, and a labeled browser simulation.
 - **Community post** [Stage 3 announcement](https://discord.com/channels/1300358874280230994/1569703774304608317/1582095041025937419) · [Stage 2 update](https://discord.com/channels/1300358874280230994/1569703774304608317/1575211015329550439)
 - **Source license** Original GuardianBot software is licensed under AGPL-3.0-only. The D-Robotics decoder retains its Apache-2.0 notice.
 
 ## Stage 3 evidence checklist
 
-- Public demo — [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
+- Public demo — [Watch the updated GuardianBot demo on GitHub (4:56)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter#stage-3-demo) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
 - Source and license — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter
 - Quick Start — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/d56b969e7281ae13811d4b33cc5b2a33df0ab462/docs/stage3/QUICK_START.md
 - Technical documentation — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/d56b969e7281ae13811d4b33cc5b2a33df0ab462/docs/stage3/TECHNICAL.md
