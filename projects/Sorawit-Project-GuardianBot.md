@@ -3,25 +3,25 @@
 - **Participant** Sorawit Namwongsa
 - **Stage completed** 2 (Build)
 - **Current submission** Stage 3 Launch stationary perception demo. Both trained YOLO11n modes ran live on the RDK X5 on December 12.
-- **Source repository** [GuardianBot](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter). [Published Stage 3 revision](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/tree/d56b969e7281ae13811d4b33cc5b2a33df0ab462).
-- **Demo** [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214). The main video shows stationary BPU detection with CPU tracking, the two YOLO11n results, a separate ORB-SLAM3 run, the physical prototype, and a labeled browser simulation.
+- **Source repository** [GuardianBot](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter). [Published Stage 3 revision](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/tree/93c46379297e51b53db2e819082d031a717b5be5).
+- **Demo** [Play GuardianBot v4 on GitHub (4:57)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter#stage-3-demo) · [Watch on YouTube](https://youtu.be/ZyoAprtedrg) · [Full HD video and subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4) · [Earlier 65-second bench recording](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214). The controller power fix starts at 03:01. The live AI preview starts at 03:26, followed by the driving simulation at 03:45.
 - **Community post** [Stage 3 announcement](https://discord.com/channels/1300358874280230994/1569703774304608317/1582095041025937419) · [Stage 2 update](https://discord.com/channels/1300358874280230994/1569703774304608317/1575211015329550439)
 - **Source license** Original GuardianBot software is licensed under AGPL-3.0-only. The D-Robotics decoder retains its Apache-2.0 notice.
 
 ## Stage 3 evidence checklist
 
-- Public demo — [GuardianBot-v3.mp4 (4:57, 1080p)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/download/guardianbot-stage3-bench-20261214/GuardianBot-v3.mp4) · [Release and 65-second bench evidence](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
+- Public demo — [Play GuardianBot v4 on GitHub (4:57)](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter#stage-3-demo) · [Watch on YouTube](https://youtu.be/ZyoAprtedrg) · [Full HD video and subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4) · [Earlier 65-second bench recording](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
 - Source and license — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter
-- Quick Start — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/d56b969e7281ae13811d4b33cc5b2a33df0ab462/docs/stage3/QUICK_START.md
-- Technical documentation — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/d56b969e7281ae13811d4b33cc5b2a33df0ab462/docs/stage3/TECHNICAL.md
-- Benchmark and evidence — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/d56b969e7281ae13811d4b33cc5b2a33df0ab462/docs/stage3/BENCHMARK.md
+- Quick Start — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/93c46379297e51b53db2e819082d031a717b5be5/docs/stage3/QUICK_START.md
+- Technical documentation — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/93c46379297e51b53db2e819082d031a717b5be5/docs/stage3/TECHNICAL.md
+- Benchmark and evidence — https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/blob/93c46379297e51b53db2e819082d031a717b5be5/docs/stage3/BENCHMARK.md
 - Community announcement — [Stage 3 Discord post](https://discord.com/channels/1300358874280230994/1569703774304608317/1582095041025937419)
 
 ## Summary
 
 GuardianBot is a prototype for supervised indoor inspection. A household member or caregiver can use it to observe areas outside a fixed camera's field of view. The Stage 3 perception demo uses two separately trained YOLO11n models with a Logitech B525 USB webcam and a D-Robotics RDK X5. YOLO11n Face Covering Detection has ten head and face classes. YOLO11n Weapon Detection detects three categories of objects, Handgun, Knife and Rifle, for operator review. Both modes ran live with BPU inference, CPU tracking, HDMI preview and local recording. The software saved a timestamped first-event snapshot per mode and published track metadata through ROS 2.
 
-In the December 11 hardware baseline, the earlier YOLOv8n BPU pipeline processed 482 frames in 65.18 seconds and recorded 150 frames with confirmed tracks. The first confirmed observation was saved as a JPEG and JSON record. A ROS 2 subscriber received a sample from the bench topic. The test used a stationary camera-and-compute setup with drive power disabled. The assembled prototype has two CHIHAI encoder motors on Yahboom ports 2 and 3. The controller power alarm is under diagnosis. Motor operation, stopping after command loss, the physical cutoff and floor operation remain unverified.
+In the December 11 hardware baseline, the earlier YOLOv8n BPU pipeline processed 482 frames in 65.18 seconds and recorded 150 frames with confirmed tracks. The first confirmed observation was saved as a JPEG and JSON record. A ROS 2 subscriber received a sample from the bench topic. The test used a stationary camera-and-compute setup with drive power disabled. The assembled prototype has two CHIHAI encoder motors on Yahboom ports 2 and 3. I fixed the Yahboom MCU startup issue by changing the power supply. The board powered up with the robot stationary. The [live browser preview](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/tree/93c46379297e51b53db2e819082d031a717b5be5/stages/stage3/perception#rdk-x5-live-browser-preview) now shows face-covering detections from the RDK X5. Motor operation, stopping after command loss, the physical cutoff and floor operation remain unverified.
 
 ## Technical highlights
 
@@ -47,6 +47,6 @@ B525 USB → latest-frame capture → selected YOLO11n model → class-aware CPU
 
 ## Known limitations and safety
 
-Drive power was disabled during the stationary demo. Motor direction, encoder feedback, stopping after command loss, the physical cutoff and floor driving still require supervised tests after the Yahboom power alarm is resolved. The ORB-SLAM3 experiment used provisional camera parameters and produced a relative-scale map and trajectories. Measurements of room dimensions and navigation are pending. Switching the physical B525 from ORB-SLAM3 to YOLO in an integrated run is also pending.
+Drive power was disabled during the original perception benchmark. The later MCU test verified startup only. Motor direction, encoder feedback, stopping after command loss, the physical cutoff and floor driving still require supervised tests. The ORB-SLAM3 experiment used provisional camera parameters and produced a relative-scale map and trajectories. Measurements of room dimensions and navigation are pending. Switching the physical B525 from ORB-SLAM3 to YOLO in an integrated run is also pending.
 
 I give the organizers permission to use this Showcase document for program promotion, judging, and program archives.
