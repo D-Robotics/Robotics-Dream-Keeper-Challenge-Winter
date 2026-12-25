@@ -52,11 +52,13 @@
   },
   "ButeraBeni-Project-RDKX5-AutonomousDrone.md": {
     "title": "Lawn Scout", "cover": "lawn-scout.jpg",
-    "tagline": "Finds dry grass and bare soil using AI on drone hardware, with no internet."
+    "tagline": "Finds dry grass and bare soil using AI on drone hardware, with no internet.",
+    "result": "Live lawn segmentation at 21–22 FPS on the BPU"
   },
   "JonathanAdoo-Project-Elf101.md": {
     "title": "Elf-101", "cover": "elf-101.jpg",
-    "tagline": "An SO-101 arm that packs Christmas hampers and pauses when a hand comes near."
+    "tagline": "An SO-101 arm that packs Christmas hampers and pauses when a hand comes near.",
+    "result": "56 of 58 picks succeeded across 8 runs"
   },
   "Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md": {
     "title": "A.Q.A.R", "cover": "aqar.jpg",
