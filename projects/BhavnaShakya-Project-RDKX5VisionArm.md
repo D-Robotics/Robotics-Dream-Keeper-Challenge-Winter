@@ -3,7 +3,7 @@
 - **Participant:** Bhavna Shakya ([BhavnaShakya](https://github.com/BhavnaShakya)), with help from senior Vishal Bharti ([vishal7439](https://github.com/vishal7439)), DUG Sagar lead
 - **Stage completed:** 3
 - **Repository:** https://github.com/vishal7439/rdk-x5-vision-arm
-- **Demo video:** the Stage 3 demo video (3–7 min) will be added to this PR as soon as it is uploaded. Meanwhile: [Quick start](https://github.com/vishal7439/rdk-x5-vision-arm#quick-start-from-github-in-the-rdk-x5-terminal) and [Stage 3 technical documentation](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/docs/stage3/technical.md)
+- **Demo video:** https://youtu.be/R2kNp5ab3H0
 - **Community post:** the final announcement in Bhavna Shakya's Discord challenge thread; the permalink will be added to this PR as soon as it is posted
 - **License:** MIT
 
@@ -75,6 +75,7 @@ The camera and YOLO11m find objects; the table_mapper places them on the table; 
   - [Roadmap](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/ROADMAP.md)
   - Calibration, kinematics and ROS 2 scripts in [`stage2/`](https://github.com/vishal7439/rdk-x5-vision-arm/tree/main/stage2)
 - **Stage 3 (Launch):**
+  - Demo video: https://youtu.be/R2kNp5ab3H0
   - [Technical documentation](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/docs/stage3/technical.md): how a sort works, interfaces, calibration, safety, known issues, recovery
   - [Sorter node](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/ros2_ws/src/rdk_arm/rdk_arm/sorter_node.py) and [launch files](https://github.com/vishal7439/rdk-x5-vision-arm/tree/main/ros2_ws/src/rdk_arm/launch)
   - Power-on service: [`stage3/autostart.sh`](https://github.com/vishal7439/rdk-x5-vision-arm/blob/main/stage3/autostart.sh)
