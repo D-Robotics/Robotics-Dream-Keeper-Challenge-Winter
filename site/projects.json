@@ -39,8 +39,9 @@
     "tagline": "A desktop co-pilot that moves vision and safety checks off the host computer."
   },
   "AnshPal-Project-ReachyMiniX5.md": {
-    "title": "Reachy Mini on RDK X5",
-    "tagline": "A replica of the Reachy Mini desk robot, rebuilt with hobby servos and an RDK X5."
+    "title": "Reachy Mini on RDK X5", "cover": "reachy-mini.jpg",
+    "tagline": "A replica of the Reachy Mini desk robot, rebuilt with hobby servos and an RDK X5.",
+    "result": "Person detection holds 30.4 FPS during a conversation"
   },
   "AyeshaQureshi-Project-SpotMicroPlant.md": {
     "title": "SpotMicro-Plant", "cover": "spotmicro.jpg",
