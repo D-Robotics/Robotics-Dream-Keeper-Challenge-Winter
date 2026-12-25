@@ -4,7 +4,7 @@
 - **Stage completed:** 3
 - **Repository:** https://github.com/vishal7439/rdk-x5-vision-arm
 - **Demo video:** https://youtu.be/R2kNp5ab3H0
-- **Community post:** the final announcement in Bhavna Shakya's Discord challenge thread; the permalink will be added to this PR as soon as it is posted
+- **Community post:** https://discord.com/channels/1300358874280230994/1570152574429175970 (Bhavna's challenge thread)
 - **License:** MIT
 
 ## Summary
