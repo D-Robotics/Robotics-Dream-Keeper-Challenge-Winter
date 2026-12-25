@@ -5,7 +5,7 @@
 - **Stage completed:** 3
 - **Repository:** https://github.com/vishal7439/reachy-mini-rdkx5
 - **Demo video:** https://youtu.be/t9axYd2k184 (6:13, 1080p)
-- **Community post:** thread "RDK CHALLENGE 2026 WINTER-12/11/2026- Ansh" in the challenge channel of the D-Robotics Discord (https://discord.gg/7wX9XkNKXv)
+- **Community post:** https://discord.com/channels/1300358874280230994/1570148104974377011 (Ansh's challenge thread)
 - **License:** Apache-2.0 (code), CC BY-NC-SA 4.0 (printed parts); Reachy Mini design and motion software credited to Pollen Robotics in NOTICE
 
 ## Summary
