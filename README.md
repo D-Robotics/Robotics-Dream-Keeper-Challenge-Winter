@@ -8,7 +8,7 @@
 
 **Power on. Build. Launch your intelligent robot on RDK X5.**
 
-Registration opens **September 30, 2026** · Final submissions close **December 28, 2026** · Show & Tell **January 14, 2027**
+Registration opens **September 30, 2026** · Final submissions close **December 28, 2026, 23:59 AoE** · Show & Tell **January 14, 2027**
 
 </div>
 
@@ -17,7 +17,7 @@ Registration opens **September 30, 2026** · Final submissions close **December 
 
 The **Robotics Dream Keeper Challenge** is a **staged, hands-on robotics program** built around real hardware and production-style delivery. Participants progress from first boot on **D-Robotics RDK X5** to a **complete, demo-ready AI / robotics project** with ROS 2 integration, accelerated inference, and community visibility.
 
-Each stage has a suggested milestone window, but submissions can **roll flexibly** across the full program period. **Complete all 3 stages by December 28, 2026** to be considered as having finished the full program.
+Each stage has a suggested milestone window, but submissions can **roll flexibly** across the full program period. **Complete all 3 stages by December 28, 2026, 23:59 AoE** to be considered as having finished the full program.
 
 **Why join:** You gain structured milestones, **embedded Online Bootcamp** sessions, **weekly office hours / Q&A**, and direct **RDK technical support** from the ecosystem team. You improve system design and on-device AI skills, earn **titles, badges, and awards**, and connect with the global **RDK developer community**.
 
@@ -30,9 +30,11 @@ Each stage has a suggested milestone window, but submissions can **roll flexibly
 | **Registration** | **Sep 30–Oct 31, 2026** | Complete onboarding, join the challenge community, and activate RDK Studio. | [Registration](#registration) |
 | **Stage 1 — Ignite** | **Nov 1–10, 2026** | Power on your AI robot's brain: board bring-up, sensors, and a first on-device AI task. | [Stage 1](./stages/stage1-ignite.md) |
 | **Stage 2 — Build** | **Nov 11–26, 2026** | Design your intelligent robot: concept, architecture, compute plan, and roadmap. | [Stage 2](./stages/stage2-build.md) |
-| **Stage 3 — Launch** | **Nov 27–Dec 28, 2026** | Bring the system to life with integrated hardware, BPU-accelerated inference, and a public demo. | [Stage 3](./stages/stage3-launch.md) |
+| **Stage 3 — Launch** | **Nov 27–Dec 28, 2026 (AoE)** | Bring the system to life with integrated hardware, BPU-accelerated inference, and a public demo. | [Stage 3](./stages/stage3-launch.md) |
 | **Judging** | **Dec 30, 2026–Jan 10, 2027** | Review eligible submissions and feature candidate projects. | [Timeline](./TIMELINE.md) |
 | **Show & Tell / Awards** | **Jan 14, 2027** | Announce winners and celebrate the Winter cohort. | [Timeline](./TIMELINE.md) |
+
+Submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on the last day of a stage. For Stage 3, that is 11:59 UTC on December 29.
 
 See the full participant schedule in **[TIMELINE.md](./TIMELINE.md)**.
 

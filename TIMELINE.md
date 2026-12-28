@@ -2,6 +2,8 @@
 
 This is the participant-facing calendar for the **Robotics Dream Keeper Challenge — 2026 Winter**. Registration, webinar, and livestream access links will be added to [README.md](./README.md) as they are announced.
 
+Submission deadlines are **23:59 AoE** (Anywhere on Earth, UTC−12) on the date shown. The final deadline, December 28 AoE, is 11:59 UTC on December 29.
+
 ## Milestones at a Glance
 
 | Date | Milestone | Participant action |
@@ -14,7 +16,7 @@ This is the participant-facing calendar for the **Robotics Dream Keeper Challeng
 | **Nov 26, 2026** | Stage 2 closes | Submit proposal, architecture, BOM, and roadmap |
 | **Nov 27, 2026** | Stage 3 opens | Begin full-system integration and final demo |
 | **Dec 26, 2026** | Final 72-hour window begins | Run the final submission checklist |
-| **Dec 28, 2026** | Stage 3 and final submissions close | Submit project package and showcase PR |
+| **Dec 28, 2026, 23:59 AoE** | Stage 3 and final submissions close | Submit project package and showcase PR |
 | **Dec 30, 2026–Jan 10, 2027** | Judging and candidate showcase | Keep all submitted links accessible |
 | **Jan 14, 2027** | Show & Tell / awards livestream | Join the closing event |
 | **By Jan 31, 2027** | Long-tail showcase and case-study closeout | Respond to interview or asset requests if selected |
@@ -69,7 +71,7 @@ This is the participant-facing calendar for the **Robotics Dream Keeper Challeng
 
 - **Nov 27–Dec 25:** final-demo sprint; publish countdowns, selected [Summer Stage 3 examples](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge/blob/develop/SHOWCASE.md), and submission guidance for GitHub repositories and demo videos.
 - **Dec 26–28:** final 72-hour rescue window with FAQ and last-call reminders.
-- **Dec 28:** final submission deadline.
+- **Dec 28, 23:59 AoE:** final submission deadline.
 
 ## Phase 3 — Judging and Awards
 
