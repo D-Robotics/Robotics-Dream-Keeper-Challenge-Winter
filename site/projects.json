@@ -36,7 +36,8 @@
   },
   "147qaz258-ead-Project-AURA-X5.md": {
     "title": "AURA-X5", "cover": "aura-x5.jpg",
-    "tagline": "A desktop co-pilot that moves vision and safety checks off the host computer."
+    "tagline": "A desktop co-pilot that moves vision and safety checks off the host computer.",
+    "result": "YOLO11n runs at 51 FPS on the BPU"
   },
   "AnshPal-Project-ReachyMiniX5.md": {
     "title": "Reachy Mini on RDK X5", "cover": "reachy-mini.jpg",
