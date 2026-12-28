@@ -44,8 +44,14 @@
     "result": "Person detection holds 30.4 FPS during a conversation"
   },
   "AyeshaQureshi-Project-SpotMicroPlant.md": {
-    "title": "SpotMicro-Plant", "cover": "spotmicro.jpg",
-    "tagline": "A low-cost robot dog that inspects crops for smallholder farmers in Sindh."
+    "title": "Milo (SpotMicro-Plant)", "cover": "spotmicro.jpg",
+    "tagline": "A low-cost robot dog that inspects crops for smallholder farmers in Sindh.",
+    "result": "Plant disease model runs in 2.59 ms on the BPU"
+  },
+  "BhavnaShakya-Project-RDKX5VisionArm.md": {
+    "title": "RDK X5 Vision Arm", "cover": "vision-arm.jpg",
+    "tagline": "A 3D-printed desk arm that finds objects on a table and sorts them into bins.",
+    "result": "YOLO11m runs live at 30 detections per second"
   },
   "Bheesha-Project-RoomOrganizer.md": {
     "title": "Autonomous Room Organizer",
