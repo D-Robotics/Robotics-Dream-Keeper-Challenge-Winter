@@ -9,6 +9,7 @@ without an entry there still appears, using its own heading and summary.
 site/summer.json holds the finished 2026 Summer season. site/events.json holds
 events and recordings; an event moves from upcoming to past once it ends.
 """
+import hashlib
 import html
 import json
 import os
@@ -178,6 +179,14 @@ def card(p):
 </li>"""
 
 
+def versioned(match):
+    """Add a content hash to a local file's address, so browsers fetch it again when it changes."""
+    path = SITE / match[2]
+    if not path.is_file():
+        return match[0]
+    return f'{match[1]}="{match[2]}?v={hashlib.sha256(path.read_bytes()).hexdigest()[:8]}"'
+
+
 def main():
     projects, waiting = load(), open_submissions()
     if not projects:
@@ -203,6 +212,8 @@ def main():
         "SUMMER_MORE": "\n".join(card(p) for p in summer if not p.get("award")),
     }
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m[1]]), (SITE / "index.html").read_text("utf-8"))
+    # Fonts are left alone: the preload address must match the one in style.css
+    page = re.sub(r'\b(src|href)="((?!fonts/)[\w./-]+)"', versioned, page)
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(SITE, OUT, ignore=shutil.ignore_patterns("*.json", ".DS_Store"))
     (OUT / "index.html").write_text(page, "utf-8")
