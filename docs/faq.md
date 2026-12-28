@@ -4,7 +4,7 @@
 
 ### What are the main dates?
 
-Registration runs **September 30–October 31, 2026**. Stage 1 runs **November 1–10**, Stage 2 runs **November 11–26**, and Stage 3 runs **November 27–December 28**. Final submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on December 28, which is 11:59 UTC on December 29. Judging runs **December 30, 2026–January 10, 2027**, with Show & Tell planned for **January 14, 2027**. See [TIMELINE.md](../TIMELINE.md).
+Registration runs **September 30–October 31, 2026**. Stage 1 runs **November 1–10**, Stage 2 runs **November 11–26**, and Stage 3 runs **November 27–December 28**. Final submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on December 28. Judging runs **December 30, 2026–January 10, 2027**, with Show & Tell planned for **January 14, 2027**. See [TIMELINE.md](../TIMELINE.md).
 
 ### Where are the registration, Discord, and webinar links?
 

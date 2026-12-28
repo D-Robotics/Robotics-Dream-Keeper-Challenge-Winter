@@ -51,7 +51,7 @@ Prepare:
 | 5 | Community post | Final announcement with stable links |
 | 6 | Showcase PR | Final project profile under `projects/` linking every required artifact |
 
-Final submissions close **December 28, 2026, 23:59 AoE** (Anywhere on Earth, UTC−12), which is 11:59 UTC on December 29. Keep every link accessible through the judging period.
+Final submissions close **December 28, 2026, 23:59 AoE** (Anywhere on Earth, UTC−12). Keep every link accessible through the judging period.
 
 ## Completion Reward
 

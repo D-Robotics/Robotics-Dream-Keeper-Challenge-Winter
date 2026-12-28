@@ -2,7 +2,7 @@
 
 This is the participant-facing calendar for the **Robotics Dream Keeper Challenge — 2026 Winter**. Registration, webinar, and livestream access links will be added to [README.md](./README.md) as they are announced.
 
-Submission deadlines are **23:59 AoE** (Anywhere on Earth, UTC−12) on the date shown. The final deadline, December 28 AoE, is 11:59 UTC on December 29.
+Submission deadlines are **23:59 AoE** (Anywhere on Earth, UTC−12) on the date shown.
 
 ## Milestones at a Glance
 

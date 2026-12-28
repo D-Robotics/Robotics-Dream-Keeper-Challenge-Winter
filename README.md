@@ -34,7 +34,7 @@ Each stage has a suggested milestone window, but submissions can **roll flexibly
 | **Judging** | **Dec 30, 2026–Jan 10, 2027** | Review eligible submissions and feature candidate projects. | [Timeline](./TIMELINE.md) |
 | **Show & Tell / Awards** | **Jan 14, 2027** | Announce winners and celebrate the Winter cohort. | [Timeline](./TIMELINE.md) |
 
-Submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on the last day of a stage. For Stage 3, that is 11:59 UTC on December 29.
+Submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on the last day of a stage.
 
 See the full participant schedule in **[TIMELINE.md](./TIMELINE.md)**.
 
