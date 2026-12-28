@@ -1,15 +1,17 @@
 # AURA-X5: Embodied Proactive Desktop AI Co-Pilot
 
 - **Participant:** 147qaz258-ead
-- **Stage completed:** Stage 1 — Ignite; Stage 2 — Build (`2`)
+- **Stage completed:** 3 (Launch)
 - **Repository:** https://github.com/147qaz258-ead/AURA-X5
-- **Demo video:** Stage 1 live board evidence and Stage 2 complete design documents are linked below; the 3–7 minute 1080p full-system demo video comes with Stage 3.
+- **Demo video:** [Download the 1080p demo, 3 min 06 s](https://github.com/147qaz258-ead/AURA-X5/releases/download/stage3-demo/AURA-X5_Stage3_Fast.mp4) | [Release page](https://github.com/147qaz258-ead/AURA-X5/releases/tag/stage3-demo)
 - **Community post:** https://discord.com/channels/1300358874280230994/1569684675004334110
 - **License:** MIT
 
 ## Summary
 
-AURA-X5 is a desktop embodied proactive AI co-pilot powered by the **D-Robotics RDK X5 (10 TOPS BPU)**, designed for developers and engineers who want continuous workspace assistance without sacrificing host compute, focus, or hardware privacy. Software-only desktop agents consume host GPU/CPU for vision, disrupt workflow with pop-ups, and inject simulated keystrokes without a physical emergency stop. AURA-X5 moves visual perception, multi-sensor presence detection, and safety gating onto an external 15-degree desktop console tethered to the workstation over USB-C and ROS 2. On the host side, a validated 12 FPS screen-change observer filters idle frames and streams compact desktop context to the RDK X5. On the board, a four-node ROS 2 graph coordinates continuous `hbm_runtime` BPU inference, desk presence and environmental telemetry (HLK-LD2410C mmWave radar, SHT40, VL53L1X, INA219, ES8326 I2S mic), a non-intrusive secondary display (60 FPS HDMI kiosk UI or 3.5-inch SPI touchscreen), and a strict hardware safety gate. Crucially, no USB-C HID keyboard/mouse macro can execute without explicit physical confirmation via the EC11 rotary encoder or local panel, a dedicated Kill-Switch aborts active queues and releases all HID keys in under 50 ms, and a DPDT toggle physically severs the 3.3V power rail to the microphone and camera. Stage 1 verified live RDK OS 3.5.0 SSH/RDK Studio bring-up, ES8326 I2S microphone capture, and on-device YOLO11n BPU detection; Stage 2 delivers the full ROS 2 package, DRC-clean custom KiCad HAT, watertight 3D STLs, and solderless HDMI build path.
+AURA-X5 moves routine desktop interactions onto a small companion beside the user's main display. It lets a developer check a reminder, change a view or see what the assistant is responding to without switching away from a working window. An RDK X5 drives the companion display and handles local perception. A host process supplies desktop context when connected.
+
+The demonstration starts with the physical prototype booting. It shows touch and touchless gesture controls, offline interaction, visual assistance and calendar synchronization between the desktop and the device. The project includes a four-node ROS 2 package for sensing, perception, safety and display updates. In a separate sustained test, the X5 ran 1,810 YOLO11n inferences while a second workload updated UI state and polled telemetry. The benchmark below distinguishes inference throughput from the update rate a user sees on screen.
 
 ## Technical Highlights
 
@@ -17,7 +19,7 @@ AURA-X5 is a desktop embodied proactive AI co-pilot powered by the **D-Robotics 
 - **AI model and runtime:** `hbm_runtime 1.24.5` (`HBRT 3.15.55.0`, `BPU Platform 1.3.6`) verified on-device with **YOLO11n** (`yolo11n_detect_bayese_640x640_nv12.bin`, `bpu_cores: [0]`), extensible to tiled 640×640 PP-OCRv5 with strict fail-fast enforcement (zero silent CPU fallback).
 - **Sensors and actuators:** Verified on-board ES8326 I2S microphone (`plughw:1,0`, 16 kHz capture), SPI/I2C/UART/USB interfaces; planned Stage 3 integration with HLK-LD2410C 24 GHz mmWave radar (UART `/dev/ttyS1`), SHT40/VL53L1X/INA219 (I2C-5), EC11 rotary encoder, hardware Kill-Switch (GPIO Pin 7), DPDT privacy switch (`V_PRIVACY_3V3` + Pin 29), USB-C OTG Composite HID (`/dev/hidg0`/`/dev/hidg1`), 60 FPS HDMI / 3.5" SPI UI, WS2812B ring, and 5V PWM cooling fan.
 - **ROS 2 design:** Four-node ROS 2 Humble package (`aura_x5_ros`: `aura_sensor_node`, `aura_bpu_perception_node`, `aura_safety_gate_node`, `aura_actuator_ui_bridge_node`) with unified launch (`aura_x5.launch.py`), typed JSON/Bool topics, `/aura/reset_kill_latch` recovery service, and timestamp-synchronized multi-sensor correlation.
-- **BPU evidence and performance:** Verified Stage 1 YOLO11n BPU detection on live RDK X5 (`03_first_ai_yolo11_bpu.png` + `yolo11_bpu_run.log`), host 12.00 FPS / 0.00% drop 20-minute capture baseline, 90-line controlled 4K OCR tiling study for 640×640 BPU input, DRC=0 custom PCB (`electronics/validation.json`), and automated ≥35s continuous concurrent BPU benchmark harness (`scripts/benchmark_bpu_concurrent.py`) prepared for Stage 3 measurement.
+- **BPU evidence and performance:** Verified Stage 1 YOLO11n BPU detection on live RDK X5 (`03_first_ai_yolo11_bpu.png` + `yolo11_bpu_run.log`), host 12.00 FPS / 0.00% drop 20-minute capture baseline, 90-line controlled 4K OCR tiling study for 640×640 BPU input, DRC=0 custom PCB (`electronics/validation.json`), and automated ≥35s continuous concurrent BPU benchmark harness (`scripts/benchmark_bpu_concurrent.py`) with measured results below.
 
 ## Architecture
 
@@ -34,6 +36,20 @@ flowchart LR
 Full module responsibilities, failure modes, compute allocation, and ROS 2 topic/service rates are documented in [docs/ARCHITECTURE.md](https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/ARCHITECTURE.md).
 
 ## Links and Evidence
+
+### Stage 3 - Launch
+
+- [Public demo and downloadable MP4](https://github.com/147qaz258-ead/AURA-X5/releases/tag/stage3-demo)
+- [Quick start, dependencies, launch, shutdown and recovery](https://github.com/147qaz258-ead/AURA-X5#readme)
+- [Interfaces and architecture](https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/ARCHITECTURE.md) and [benchmark procedure and safety](https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/BENCHMARKS_AND_SAFETY.md)
+- [Challenge thread](https://discord.com/channels/1300358874280230994/1569684675004334110)
+
+| Model and evidence | X5 runtime | Input | Duration | FPS | Mean / p95 latency | Mean CPU |
+|---|---|---|---:|---:|---:|---:|
+| [YOLO11n](https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/evidence/stage3/bpu_yolo_benchmark.json) | hbm_runtime, Bayes BPU | 640 x 640 NV12 | 35.41 s | 51.12 | 15.48 / 23.76 ms | 12.8% |
+
+The concurrent UI and telemetry loop completed 92 cycles (2.60 Hz), below its 20 Hz target. Peak SoC temperature was 51.8 C. [Additional model benchmark](https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/evidence/stage3/bpu_benchmark.json).
+
 
 ### Stage 1 — Ignite Evidence (Verified on Live RDK X5, 2026-11-24)
 - Stage 1 full report: https://github.com/147qaz258-ead/AURA-X5/blob/main/docs/STAGE1_IGNITE.md
@@ -57,7 +73,7 @@ Full module responsibilities, failure modes, compute allocation, and ROS 2 topic
 
 - **Actuator Safety:** Because AURA-X5 injects real USB-C HID keyboard/mouse events via `/dev/hidg0`, all automated software/remote approval paths are rejected (`PermissionError`). Only explicit local physical confirmation triggers actuation, and pressing the hardware Kill-Switch (`GPIO Pin 7`) latches the safety gate, aborts all pending macros, and immediately writes an 8-byte all-zero HID release packet (`0x00 * 8`) to prevent stuck modifier keys.
 - **Privacy Guarantee:** Flipping the front-panel DPDT switch physically disconnects the 3.3V supply (`V_PRIVACY_3V3`) to the microphone/camera rail independently of OS or software state.
-- **Next Stage (Stage 3):** Continuous ≥30s concurrent BPU benchmarks (`scripts/benchmark_bpu_concurrent.py`), live ROS 2 `rqt_graph` integration, 8-step physical HIL logs (`verification/physical_test_plan.csv`), and the 3–7 min 1080p demo video will be added before December 15, 2026.
+- **Scope:** The benchmark measures inference and concurrent polling. It does not establish end-to-end interaction latency or emergency stop timing.
 
 ---
 
