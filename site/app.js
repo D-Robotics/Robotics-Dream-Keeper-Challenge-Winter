@@ -16,7 +16,8 @@ const asked = new URLSearchParams(location.search).get('date');
 const d = new Date();
 const today = /^\d{4}-\d\d-\d\d$/.test(asked || '') ? asked
   : [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
-let heading = today > '2027-01-07' ? 'The 2026 Winter season has finished' : 'Next: Show & Tell on January 7';
+let heading = today > '2027-01-14' ? 'The 2026 Winter season has finished' : 'Next: Show & Tell on January 14';
+if (today === '2026-12-29') heading = 'Next: judging starts December 30';
 for (const li of document.querySelectorAll('.dates li')) {
   const { from, to, now } = li.dataset;
   if (today > to) li.className = 'done';
