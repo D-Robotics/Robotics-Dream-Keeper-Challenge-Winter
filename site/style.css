@@ -51,6 +51,7 @@ section:not(.hero) { padding-block: clamp(72px, 10vw, 136px) 0; }
 .dates .now::before { background: var(--orange); border-color: var(--orange); width: 20px; height: 20px; top: -11px; }
 .dates time { display: block; font-size: .875rem; }
 .dates b { font-weight: 500; color: var(--ink); }
+.deadline { margin-top: 32px; color: var(--soft); text-wrap: pretty; }
 
 .funnel { margin-top: 72px; display: grid; gap: 12px; }
 .funnel div { position: relative; display: flex; align-items: center; gap: 24px; padding: 20px 28px; min-height: 92px; border-radius: 20px; background: linear-gradient(#ffd9ce, #ffd9ce) 0 / calc(var(--n) / var(--total) * 100%) 100% no-repeat var(--panel); }

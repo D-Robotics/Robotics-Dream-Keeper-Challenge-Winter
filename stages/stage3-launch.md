@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Window** | November 27–December 28, 2026 |
+| **Window** | November 27–December 28, 2026 (AoE) |
 | **Duration** | 32 days |
 | **Slogan** | Bring Your Robot to Life |
 | **Hardware baseline** | RDK X5 plus the sensors and actuators defined in Stage 2 |
@@ -51,7 +51,7 @@ Prepare:
 | 5 | Community post | Final announcement with stable links |
 | 6 | Showcase PR | Final project profile under `projects/` linking every required artifact |
 
-Final submissions close **December 28, 2026**. Keep every link accessible through the judging period.
+Final submissions close **December 28, 2026, 23:59 AoE** (Anywhere on Earth, UTC−12), which is 11:59 UTC on December 29. Keep every link accessible through the judging period.
 
 ## Completion Reward
 

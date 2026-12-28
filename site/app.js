@@ -11,11 +11,10 @@ filter.addEventListener('click', (event) => {
   }
 });
 
-// Mark the current phase from the visitor's date (?date=YYYY-MM-DD previews another day)
+// Mark the current phase from today's date in AoE, UTC-12 (?date=YYYY-MM-DD previews another day)
 const asked = new URLSearchParams(location.search).get('date');
-const d = new Date();
 const today = /^\d{4}-\d\d-\d\d$/.test(asked || '') ? asked
-  : [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  : new Date(Date.now() - 12 * 3600e3).toISOString().slice(0, 10);
 let heading = today > '2027-01-14' ? 'The 2026 Winter season has finished' : 'Next: Show & Tell on January 14';
 if (today === '2026-12-29') heading = 'Next: judging starts December 30';
 for (const li of document.querySelectorAll('.dates li')) {
