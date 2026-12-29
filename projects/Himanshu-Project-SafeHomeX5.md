@@ -4,7 +4,7 @@
 - **Stage completed:** 3
 - **Repository:** https://github.com/vishal7439/safehome-x5
 - **Demo video:** https://youtu.be/DadKR25cpzc
-- **Community post:** Stages 1, 2 and 3 in one thread: https://discord.com/channels/1300358874280230994/1570156453887606865
+- **Community post:** Himanshu's challenge thread, "RDK Challenge Winter", in the D-Robotics Discord (link follows)
 - **License:** Apache-2.0 (our code)
 
 ## Summary
