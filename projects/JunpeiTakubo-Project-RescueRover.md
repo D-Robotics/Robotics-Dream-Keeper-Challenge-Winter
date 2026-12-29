@@ -7,6 +7,7 @@
 - **Project Status:** Physical smartphone retrieval demo recorded
 - **Demo Video:** [Rescue Rover on YouTube](https://youtu.be/Tq1InqSpwPs)
 - **Public Source:** [Final demo branch](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229)
+- **Community post:** [Rescue Rover challenge thread and progress updates](https://discord.com/channels/1300358874280230994/1566352008678473819) (Discord server access required)
 - **ROS 2 License:** [Apache-2.0](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/LICENSE)
 
 ## 1. Project Overview
@@ -97,7 +98,7 @@ Because the board was accessed via SSH without a local display, the application 
 - [RDK SSH and successful HTTPS check](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-rdk-ssh-https.txt)
 - [IMX219 camera frame](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-camera-frame.jpg)
 - [Annotated YOLOv5s detection](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-bottle-detection.jpg) · [Detection and BPU runtime output](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-ai-evidence.png)
-- Pending evidence: RDK Studio flash-completion screenshot, active SSH screenshot, and Stage 1 Discord post permalink.
+- Pending evidence: RDK Studio flash-completion screenshot and active SSH screenshot.
 
 ---
 
@@ -239,7 +240,6 @@ The existing mock-bus software tests provide an initial foundation for the motor
 - [Mechanical design, printable STEP/STL files, assembly and wiring](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229/hardware/v12)
 - [Project proposal, BOM, engineering risks and roadmap](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/rescue_rover_proposal.md)
 - [Stage 2 ROS 2 design and calibration](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/ros2_phone_grasp_ja.md) · [Final ROS 2 interfaces and configured rates](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/README.md#final-demo-ros-2-interfaces)
-- Pending link: Stage 2 Discord post permalink.
 
 ---
 
@@ -261,7 +261,6 @@ The operator checks the forward and return paths before sending a goal. The came
 - [Final source and quick start](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229)
 - [ROS 2 interfaces, calibration and physical-test notes](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/README.md#final-demo-ros-2-interfaces)
 - [RDK X5 benchmark and BPU measurements](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/rescue_rover_benchmark.md)
-- Pending link: Stage 3 Discord post permalink.
 
 ---
 
@@ -277,3 +276,7 @@ The operator checks the forward and return paths before sending a goal. The came
 Thanks to D-Robotics and the Robotics Dream Keeper Challenge community for providing the RDK X5 platform, technical documentation, and example applications.
 
 This project is an ongoing hands-on exploration of how embedded AI can be translated into useful physical robotic systems.
+
+---
+
+I agree that this showcase document may be used by the Robotics Dream Keeper Challenge organizers for program promotion, judging, and archives as described in the official README.
