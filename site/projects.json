@@ -88,5 +88,10 @@
   "YoshihitoKondoh-Project-SekkenRoverMuse.md": {
     "title": "Sekken Rover Muse",
     "tagline": "Gives a personal AI agent a body on a two-wheel balancing robot."
+  },
+  "JunpeiTakubo-Project-RescueRover.md": {
+    "title": "Rescue Rover", "cover": "rescue-rover.jpg",
+    "tagline": "A low rover that finds a phone under furniture and drags it back out.",
+    "result": "Pulled a phone 543 mm in a logged trial"
   }
 }

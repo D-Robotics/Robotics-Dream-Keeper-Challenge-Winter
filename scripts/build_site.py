@@ -52,7 +52,7 @@ def first_url(value):
 def stage_of(found):
     """Highest stage submitted. Parts described as 'in progress' do not count."""
     stages = []
-    for name in ("stage completed", "current stage", "stage", "current submission"):
+    for name in ("stage completed", "stage submitted", "current stage", "stage", "current submission"):
         for part in found.get(name, "").split(";"):
             if "in progress" not in part.lower():
                 stages += re.findall(r"^\W*([123])\b|\bStage\s+([123])\b|\band\s+([123])\b", part)
@@ -89,7 +89,7 @@ def load():
             "cover": extra.get("cover", ""),
             "who": who,
             "page": BLOB + path.name,
-            "code": first_url(pick(found, "repository", "source repository", "project repository")),
+            "code": first_url(pick(found, "repository", "source repository", "project repository", "public source")),
             "demo": first_url(pick(found, "demo video", "demo", "demo evidence")),
         })
     return sorted(projects, key=lambda p: (-p["stage"], p["title"].lower()))
