@@ -68,10 +68,21 @@
     "tagline": "An SO-101 arm that packs Christmas hampers and pauses when a hand comes near.",
     "result": "56 of 58 picks succeeded across 8 runs"
   },
-  "Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md": {
+  "Mark_Autonomous-Quadrupsisting-Robot-A.Q.A.R.md": {
     "title": "A.Q.A.R", "cover": "aqar.jpg",
     "tagline": "A 12-DOF assistive quadruped with lidar and a camera.",
-    "replaces": ["Mark-Project-rdk-x5-stage1-demo.md"]
+    "result": "Walks to a chosen point on its own lidar map",
+    "demo": "https://youtu.be/ByNSVmKMi0U",
+    "replaces": ["Mark-Project-rdk-x5-stage1-demo.md", "Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R.md"]
+  },
+  "Himanshu-Project-SafeHomeX5.md": {
+    "title": "SafeHome X5", "cover": "safehome.jpg",
+    "tagline": "Switches the lights in a room by hand sign, touch or phone app.",
+    "result": "30.4 FPS for people and hand signs over a 60-minute run"
+  },
+  "SarangWankhede-Project-RISEX5.md": {
+    "title": "RISE-X5", "cover": "rise-x5.jpg",
+    "tagline": "A small robot car that looks for people in supervised indoor search drills."
   },
   "MohdRazif-Project-LakeRover.md": {
     "title": "LakeRover", "cover": "lakerover.jpg",
@@ -83,7 +94,8 @@
   },
   "Shu-Project-HomeCourtRobot.md": {
     "title": "Home Court Robot", "cover": "home-court.jpg",
-    "tagline": "A walking judge for a parent and child courtroom game."
+    "tagline": "A tabletop host that turns toward the players in a family debate game.",
+    "result": "Body and face models run together at 15 results per second"
   },
   "YoshihitoKondoh-Project-SekkenRoverMuse.md": {
     "title": "Sekken Rover Muse",

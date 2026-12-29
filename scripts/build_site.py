@@ -54,7 +54,9 @@ def stage_of(found):
     stages = []
     for name in ("stage completed", "stage submitted", "current stage", "stage", "current submission"):
         for part in found.get(name, "").split(";"):
-            if "in progress" not in part.lower():
+            if "in progress" in part.lower():
+                stages += re.findall(r"^\W*([123])()()\s*\(", part)  # "2 (Stage 3 in progress)" is Stage 2
+            else:
                 stages += re.findall(r"^\W*([123])\b|\bStage\s+([123])\b|\band\s+([123])\b", part)
     return max((int(n) for groups in stages for n in groups if n), default=0)
 
@@ -90,7 +92,7 @@ def load():
             "who": who,
             "page": BLOB + path.name,
             "code": first_url(pick(found, "repository", "source repository", "project repository", "public source")),
-            "demo": first_url(pick(found, "demo video", "demo", "demo evidence")),
+            "demo": extra.get("demo") or first_url(pick(found, "demo video", "demo", "demo evidence")),
         })
     return sorted(projects, key=lambda p: (-p["stage"], p["title"].lower()))
 
