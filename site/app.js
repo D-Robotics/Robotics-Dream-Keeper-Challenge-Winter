@@ -15,7 +15,8 @@ filter.addEventListener('click', (event) => {
 const asked = new URLSearchParams(location.search).get('date');
 const today = /^\d{4}-\d\d-\d\d$/.test(asked || '') ? asked
   : new Date(Date.now() - 12 * 3600e3).toISOString().slice(0, 10);
-let heading = today > '2027-01-14' ? 'The 2026 Winter season has finished' : 'Next: Show & Tell on January 14';
+// Show & Tell has no fixed date yet, so its entry carries no data-from/data-to
+let heading = 'Next: Show & Tell in late January (tentative)';
 if (today === '2026-12-29') heading = 'Next: judging starts December 30';
 for (const li of document.querySelectorAll('.dates li')) {
   const { from, to, now } = li.dataset;

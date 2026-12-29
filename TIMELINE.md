@@ -18,7 +18,7 @@ Submission deadlines are **23:59 AoE** (Anywhere on Earth, UTC−12) on the date
 | **Dec 26, 2026** | Final 72-hour window begins | Run the final submission checklist |
 | **Dec 28, 2026, 23:59 AoE** | Stage 3 and final submissions close | Submit project package and showcase PR |
 | **Dec 30, 2026–Jan 10, 2027** | Judging and candidate showcase | Keep all submitted links accessible |
-| **Jan 14, 2027** | Show & Tell / awards livestream | Join the closing event |
+| **Late Jan 2027 (tentative)** | Show & Tell / awards livestream | Join the closing event |
 | **By Jan 31, 2027** | Long-tail showcase and case-study closeout | Respond to interview or asset requests if selected |
 
 ## Phase 1 — Announcement and Registration
@@ -81,7 +81,7 @@ Submission deadlines are **23:59 AoE** (Anywhere on Earth, UTC−12) on the date
 - Publish one or two candidate project features per day where practical.
 - Introduce judges and explain the judging dimensions.
 
-### January 14, 2027 — Show & Tell / Awards
+### Late January 2027 (Tentative) — Show & Tell / Awards
 
 - Announce RDK Creator, TOP Voice, and TOP Creator results.
 - Coordinate same-day posts across official and partner channels.

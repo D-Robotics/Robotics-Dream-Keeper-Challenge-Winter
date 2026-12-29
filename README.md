@@ -8,7 +8,7 @@
 
 **Power on. Build. Launch your intelligent robot on RDK X5.**
 
-Registration opens **September 30, 2026** · Final submissions close **December 28, 2026, 23:59 AoE** · Show & Tell **January 14, 2027**
+Registration opens **September 30, 2026** · Final submissions close **December 28, 2026, 23:59 AoE** · Show & Tell **late January 2027 (tentative)**
 
 </div>
 
@@ -32,7 +32,7 @@ Each stage has a suggested milestone window, but submissions can **roll flexibly
 | **Stage 2 — Build** | **Nov 11–26, 2026** | Design your intelligent robot: concept, architecture, compute plan, and roadmap. | [Stage 2](./stages/stage2-build.md) |
 | **Stage 3 — Launch** | **Nov 27–Dec 28, 2026 (AoE)** | Bring the system to life with integrated hardware, BPU-accelerated inference, and a public demo. | [Stage 3](./stages/stage3-launch.md) |
 | **Judging** | **Dec 30, 2026–Jan 10, 2027** | Review eligible submissions and feature candidate projects. | [Timeline](./TIMELINE.md) |
-| **Show & Tell / Awards** | **Jan 14, 2027** | Announce winners and celebrate the Winter cohort. | [Timeline](./TIMELINE.md) |
+| **Show & Tell / Awards** | **Late Jan 2027 (tentative)** | Announce winners and celebrate the Winter cohort. | [Timeline](./TIMELINE.md) |
 
 Submissions close at **23:59 AoE** (Anywhere on Earth, UTC−12) on the last day of a stage.
 
