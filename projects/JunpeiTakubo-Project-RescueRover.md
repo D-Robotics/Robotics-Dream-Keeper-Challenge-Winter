@@ -1,10 +1,13 @@
 # Rescue Rover — Retrieving Lost Items from Under Furniture
 
-**Participant:** Junpei Takubo  
-**Challenge:** Robotics Dream Keeper Challenge Winter 2026  
-**Platform:** D-Robotics RDK X5  
-**Current Stage:** Stage 2 — Build (Design in Progress)  
-**Project Status:** Prototype Design / Hardware Validation Pending
+- **Participant:** Junpei Takubo
+- **Challenge:** Robotics Dream Keeper Challenge Winter 2026
+- **Platform:** D-Robotics RDK X5
+- **Stage submitted:** Stage 3 — Launch
+- **Project Status:** Physical smartphone retrieval demo recorded
+- **Demo Video:** [Rescue Rover on YouTube](https://youtu.be/Tq1InqSpwPs)
+- **Public Source:** [Final demo branch](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229)
+- **ROS 2 License:** [Apache-2.0](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/LICENSE)
 
 ## 1. Project Overview
 
@@ -22,7 +25,9 @@ The goal is to build a robot that can:
 
 Unlike a conventional object-detection demo, Rescue Rover aims to connect AI perception with physical interaction to solve a practical household problem.
 
-The project is currently in the design and prototyping phase. A complete autonomous retrieval demonstration has not yet been achieved.
+The final prototype uses an IMX219 camera and YOLO11s segmentation on the RDK X5 BPU. As it approaches, ROS 2 and wheel odometry guide the rover toward the near edge of the phone. It pushes the phone between the jaws, checks the camera image in that area, closes the gripper, and reverses. In continuous mode, it opens the jaws and waits for the camera view to clear before searching again.
+
+The public demo shows the physical robot. The December 29 trial log records two pullback phases and a third approach stopped by the operator. One of the two pullbacks relied on an odometry-based confirmation and may have left the phone behind. The source package includes the demo launcher, ROS 2 nodes, calibration examples, printable hardware, and a simulation that exercises the handoff to the next search.
 
 ---
 
@@ -82,23 +87,23 @@ Frame#362 (27 fps)
 Frame#421 (29 fps)
 ```
 
-The sample reported a model/runtime version mismatch warning. Visual validation of detection accuracy and saved detection images is being prepared.
+The sample reported a model/runtime version mismatch warning. The saved run detected a bottle at 0.425 confidence, with the box covering the upper part of the bottle.
 
 Because the board was accessed via SSH without a local display, the application ran without an on-screen preview.
 
 ### Stage 1 Evidence
 
-- Public source repository: [TODO — GitHub URL]
-- OS flashing and SSH screenshot: [TODO]
-- IMX219 detection evidence: [TODO]
-- YOLOv5s execution screenshot: [TODO]
-- Stage 1 Discord submission: [TODO — Permalink]
+- [Stage 1 source and reproduction steps](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229#stage-1--imx219-and-yolov5s)
+- [RDK SSH and successful HTTPS check](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-rdk-ssh-https.txt)
+- [IMX219 camera frame](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-camera-frame.jpg)
+- [Annotated YOLOv5s detection](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-bottle-detection.jpg) · [Detection and BPU runtime output](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/evidence/rescue-rover/stage1-ai-evidence.png)
+- Pending evidence: RDK Studio flash-completion screenshot, active SSH screenshot, and Stage 1 Discord post permalink.
 
 ---
 
 ## 3. Stage 2 — Build: Rescue Rover Design
 
-**Status: Mechanical Design Prepared / System Integration Planned**
+**Status:** Mechanical design and hardware build documented.
 
 ### 3.1 Problem and Target Users
 
@@ -203,19 +208,19 @@ Feetech STS3215 Servo Interface
 - **CPU:** Camera integration, ROS 2 communication, decision logic, and motion control
 - **Motor bus interface:** Low-level servo commands and status monitoring
 
-This architecture is proposed and has not yet been integrated end to end.
+This is the Stage 2 design. The Stage 3 implementation uses the `/phone/track` interface and push retrieval controller described in the final ROS 2 documentation.
 
 ### 3.6 Engineering Roadmap
 
 | Milestone | Goal | Status |
 |---|---|---|
 | 1 | RDK X5 setup and camera bring-up | Tested |
-| 2 | YOLOv5s inference pipeline | Running; output validation pending |
+| 2 | YOLOv5s inference pipeline | Live detection documented |
 | 3 | Mechanical CAD and gripper design | Prepared |
-| 4 | 3D printing and assembly | Planned |
-| 5 | Servo control on real hardware | Planned |
-| 6 | ROS 2 perception and control integration | Planned |
-| 7 | Smartphone retrieval demonstration | Planned |
+| 4 | 3D printing and assembly | Prototype assembled |
+| 5 | Servo control on real hardware | Demonstrated |
+| 6 | ROS 2 perception and control integration | Implemented |
+| 7 | Smartphone retrieval demonstration | Demo recorded |
 
 ### 3.7 Major Engineering Risks
 
@@ -231,59 +236,41 @@ The existing mock-bus software tests provide an initial foundation for the motor
 
 ### 3.8 Stage 2 Deliverables
 
-- Mechanical design and CAD files: [TODO — GitHub URL]
-- Assembly and wiring documentation: [TODO]
-- Robot concept and proposal: [TODO]
-- System architecture and ROS 2 node design: [TODO]
-- BOM and engineering plan: [TODO]
-- Development roadmap: [TODO]
-- Stage 2 Discord submission: [TODO — Permalink]
+- [Mechanical design, printable STEP/STL files, assembly and wiring](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229/hardware/v12)
+- [Project proposal, BOM, engineering risks and roadmap](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/rescue_rover_proposal.md)
+- [Stage 2 ROS 2 design and calibration](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/ros2_phone_grasp_ja.md) · [Final ROS 2 interfaces and configured rates](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/README.md#final-demo-ros-2-interfaces)
+- Pending link: Stage 2 Discord post permalink.
 
 ---
 
 ## 4. Stage 3 — Launch: Integrated Robot Demonstration
 
-**Status: Planned / Not Yet Implemented**
+The final demo runs `scripts/push_demo.sh` on the RDK X5. The `go` command runs one recovery. The `loop` command repeats the recovery and handoff sequence. When the rover reaches the phone, it presses the near edge toward the jaws, uses the change in the jaw-region image to check for the phone, closes the jaws, and retreats. The ROS 2 mission uses the same jaw-region comparison to decide when to resume searching after release.
 
-The goal of Stage 3 is to demonstrate Rescue Rover retrieving an everyday object from beneath furniture.
+The December 29 physical-test notes record pullback distances of 543 mm and 541 mm in wheel odometry. The operator stopped the third approach. In the second cycle, confirmation relied on odometry and the phone may have been left behind. The closed-loop simulation also exercised grasp, pullback, release and the transition back to search.
 
-### Planned Demo Scenario
+The December 28 stationary benchmark used the live IMX219 camera with YOLO11s segmentation (640 × 640) and YOLO26n depth (768 × 768) on the RDK X5 BPU for 40 seconds. ROS subscribers observed 10.0 Hz for grasp-plan outputs and 2.5 Hz for depth search outputs. The benchmark is separate from the final push demo. In the benchmark scene, the depth output did not establish valid floor clearance.
 
-1. Place a smartphone under a bed or similar low-clearance structure.
-2. Drive Rescue Rover into the space.
-3. Detect and locate the smartphone using onboard AI.
-4. Approach the target using the mobile base.
-5. Close the gripper around the smartphone.
-6. Reverse out of the confined space while holding the object.
-7. Return the smartphone to an accessible location.
+### Known limitations and safety
 
-### Planned Technical Validation
-
-- ROS 2 integration and node-level testing
-- Real-time BPU-accelerated inference
-- Camera-to-control latency measurements
-- Servo communication and emergency stopping
-- Gripper success and failure testing
-- Object retrieval success rate
-- Continuous operation demonstration
+The operator checks the forward and return paths before sending a goal. The camera-based handoff check can be affected by floor patterns, dim lighting, and occlusion. The published calibration is for the prototype configuration without a rear support wheel, and the jaw positions must be checked on the hardware before enabling motion. To stop, cancel the goal and use `push_demo.sh stop` to disable the motors. If controller communication is lost, cut actuator power.
 
 ### Stage 3 Evidence
 
-- Final robot photographs: [TODO]
-- Demo video: [TODO]
-- ROS 2 source code: [TODO]
-- Performance measurements: [TODO]
-- Final Discord submission: [TODO]
+- [Public demo video](https://youtu.be/Tq1InqSpwPs)
+- [Final source and quick start](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229)
+- [ROS 2 interfaces, calibration and physical-test notes](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/README.md#final-demo-ros-2-interfaces)
+- [RDK X5 benchmark and BPU measurements](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/docs/rescue_rover_benchmark.md)
+- Pending link: Stage 3 Discord post permalink.
 
 ---
 
 ## 5. Source Code and Resources
 
-- **Public GitHub Repository:** [TODO]
-- **Stage 1 Documentation:** [TODO]
-- **Stage 2 Design and CAD:** [TODO]
-- **Stage 3 Results:** [TODO]
-- **Discord Project Thread:** [TODO]
+- [Public GitHub repository](https://github.com/j-takurou/rdk-x5-robotics-challenge)
+- [Stage 1 setup and evidence](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229/docs/evidence/rescue-rover)
+- [Stage 2 design and CAD](https://github.com/j-takurou/rdk-x5-robotics-challenge/tree/challenge/push-retrieve-20261229/hardware/v12)
+- [Stage 3 demo notes and limitations](https://github.com/j-takurou/rdk-x5-robotics-challenge/blob/challenge/push-retrieve-20261229/ros2_ws/README.md#10-押し込み回収探索押し込み把持引き出し)
 
 ## 6. Acknowledgments
 
