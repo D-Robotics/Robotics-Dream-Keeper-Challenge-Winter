@@ -28,7 +28,7 @@ The Summer TOP Creator projects are useful references for technical depth and pr
 
 ## TOP Creators
 
-Winners will be added after final judging and the January 14, 2027 Show & Tell.
+Winners will be added after final judging and the Show & Tell, tentatively planned for late January 2027.
 
 ## Project Showcase
 
