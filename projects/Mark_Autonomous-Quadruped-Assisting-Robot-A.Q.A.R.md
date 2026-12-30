@@ -314,9 +314,9 @@ The current implementation uses `/esp32/availability` as a shared Boolean topic.
 
 | # | Risk | Trigger | Mitigation |
 |---|------|---------|------------|
-| 1 | Lidar measurements unsuitable for mapping | Unstable or invalid range data / scan | Recalibration before SLAM integration |
+| 1 | Robot Weight | Robot is D.I.Y. and is unable to carry RDK X5 | RDK X5 as control computation node. All data go to RDK X5. |
 | 2 | ESP32–RDK communication failure | Dropped messages, timeout or stale commands | Implement communication monitoring and command timeouts |
-| 3 | Servos overheat | Unexpected power surges/ Inconsistency in commands | Replace Servo |
+| 3 | Servos quality | Different distributers have different quality of product | Replace Servo |
 
 ---
 
