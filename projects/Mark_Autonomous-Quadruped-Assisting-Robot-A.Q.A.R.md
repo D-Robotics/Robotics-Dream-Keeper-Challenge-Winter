@@ -4,6 +4,7 @@
 - **Stage completed:** 3
 - **Repository:** https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3
 - **Demo video:** [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
+- **Detailed Description on A.Q.A.R Hardware Components:** [A.Q.A.R Hardware Components Demonstration and Integration on the Robot with RDK X5 Main Processing](https://www.youtube.com/watch?v=3nUdkZkm-bU)
 - **Community post:** [Discord](https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1565947368782831757)
 - **License:** [MIT License](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/LICENSE)
 
@@ -305,14 +306,13 @@ flowchart LR
  - [Engineering_plan](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage2/blob/main/docs/ENGINEERING_PLAN.md)
 
 # Stage 3
- - [Stage 3 Video - Github Readme](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3#project-video-update)
- - [Stage 3 Documentation, Setup, Examples, Evidences, etc.](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch)
  - [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
+ - [A.Q.A.R Hardware Components Demonstration and Integration on the Robot with RDK X5 Main Processing](https://www.youtube.com/watch?v=3nUdkZkm-bU)\
  - [Video of Single Waypoints A.Q.A.R Navigation](https://youtu.be/ByNSVmKMi0U?si=MIVmINDAOnj_lfjH)
  - [Video of Multi Waypoints A.Q.A.R Navigation](https://youtu.be/HZZOqJVW12U)
  - [Closeup Video of A.Q.A.R Navigation](https://youtu.be/kmccFm0IkKU)
+ - [Stage 3 Documentation, Setup, Examples, Evidences, etc.](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch)
  - [Benchmark](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#5-yolov8m-pose-fall-down-detection--challenge-15)
- - [Documentation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch)
 
 ## Known Limitations and Safety
 
