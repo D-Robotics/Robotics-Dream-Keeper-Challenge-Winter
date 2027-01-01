@@ -72,7 +72,7 @@
     "title": "A.Q.A.R", "cover": "aqar.jpg",
     "tagline": "A 12-DOF assistive quadruped with lidar and a camera.",
     "result": "Walks to a chosen point on its own lidar map",
-    "demo": "https://youtu.be/ByNSVmKMi0U",
+    "demo": "https://youtu.be/aV60QgwEVpk",
     "replaces": ["Mark-Project-rdk-x5-stage1-demo.md", "Mark_Autonomous-Quadrupsisting-Robot-A.Q.A.R.md", "Mark_Autonomous-Quadruped-Assisting-Robot-A.Q.A.R-old.md"]
   },
   "Himanshu-Project-SafeHomeX5.md": {
@@ -86,7 +86,9 @@
   },
   "MohdRazif-Project-LakeRover.md": {
     "title": "LakeRover", "cover": "lakerover.jpg",
-    "tagline": "A rover designed to collect geotagged water samples from Malaysian lakes."
+    "tagline": "A rover designed to collect geotagged water samples from Malaysian lakes.",
+    "result": "Stereo depth and object detection together at 10 FPS each",
+    "demo": "https://youtu.be/9szG0v0c6Po"
   },
   "OngWeiZheng-Project-LuoxRobotLamp.md": {
     "title": "Luox Robot Lamp", "cover": "luox.jpg",
