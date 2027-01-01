@@ -1,8 +1,9 @@
-# Autonomous-Quadruped-Assisting-Robot-A.Q.A.R
+# Autonomous-Quadruped-Assisting-Robot-A.Q.A.R — Stage 3
 
 - **Participant:** Mark
 - **Stage completed:** 3
 - **Repository:** https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3
+- **Demo video:** [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
 - **Community post:** [Discord](https://discord.com/channels/1300358874280230994/1503706103752429618/threads/1565947368782831757)
 - **License:** [MIT License](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/blob/main/LICENSE)
 
@@ -20,18 +21,16 @@ Actually, my project can still have many more features to implement, and still h
 
 - **RDK board / image:** RDK X5 + RDKOS 3.5.0
 - **AI model and runtime:** RDK X5 quantized Yolov8m model
-- **ROS 2 design:** Humble ROS2 + TROS
+- **ROS 2 design:** ROS2 Humble + D-Robotics TROS
 - **Sensors and actuators:**
 
 | Component | Model / Specification |
-|---|---|---|
+|---|---|
 | RaspberryPi Camera | - |
 | LiDAR | MS200 |
 | Servo Motors | MicroServo motors (x12 - Motion , x3 Camera Pan/Tilt) |
 
-- **ROS 2 design:** ROS2 Humble
-
-## Architecture
+- **BPU evidence and performance:** Yolov8m Pose Detection BPU Acceleration Benchmark [Here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#5-yolov8m-pose-fall-down-detection--challenge-15)
 
 ## Architecture
 
@@ -286,9 +285,6 @@ flowchart LR
 - The RDK X5 executes YOLOv8m Pose Detection with BPU acceleration to estimate human body keypoints and perform fall-down detection.
 - The AI detection program publishes availability information to `/esp32/availability` and sends LINE notifications when a fall-down event is detected.
 
-**Implementation Note — Availability Topic**
-
-The current implementation uses `/esp32/availability` as a shared Boolean topic. Both the ESP32 firmware and the YOLO fall-down detection program publish to it, while `vel2txt.py` subscribes to it before sending automatic movement commands. This represents the current implementation, rather than an independent safety-arbitration system. A future refinement would separate the motor availability and AI safety signals, then combine them through a single safety supervisor.
 ## Links and Evidence
 
 # Stage 1 — Ignite Evidence
@@ -306,17 +302,20 @@ The current implementation uses `/esp32/availability` as a shared Boolean topic.
 # Stage 3
  - [Stage 3 Video - Github Readme](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3#project-video-update)
  - [Stage 3 Documentation, Setup, Examples, Evidences, etc.](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch)
+ - [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
  - [Video of Single Waypoints A.Q.A.R Navigation](https://youtu.be/ByNSVmKMi0U?si=MIVmINDAOnj_lfjH)
  - [Video of Multi Waypoints A.Q.A.R Navigation](https://youtu.be/HZZOqJVW12U)
  - [Closeup Video of A.Q.A.R Navigation](https://youtu.be/kmccFm0IkKU)
+ - [Benchmark](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#5-yolov8m-pose-fall-down-detection--challenge-15)
+ - [Documentation](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#stage-3--launch)
 
 ## Known Limitations and Safety
 
 | # | Risk | Trigger | Mitigation |
 |---|------|---------|------------|
-| 1 | Robot Weight | Robot is D.I.Y. and is unable to carry RDK X5 | RDK X5 as control computation node. All data go to RDK X5. |
-| 2 | ESP32–RDK communication failure | Dropped messages, timeout or stale commands | Implement communication monitoring and command timeouts |
-| 3 | Servos quality | Different distributers have different quality of product | Replace Servo |
+| 1 | Robot Weight | Robot is small-sized and is unable to carry heavy weight | Use RDK X5 as control computation node. All data go to RDK X5. |
+| 2 | RDK X5 -> ESP32 Micro-ROS-Agent communication failure | Dropped messages, timeout or stale commands | Restart Connection |
+| 3 | Servos Burn-out | Different distributers have different quality of microServos | Servo Replacement |
 
 ---
 
