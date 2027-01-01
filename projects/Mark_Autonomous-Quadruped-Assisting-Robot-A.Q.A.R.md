@@ -307,7 +307,8 @@ flowchart LR
 
 # Stage 3
  - [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
- - [A.Q.A.R Hardware Components Demonstration and Integration on the Robot with RDK X5 Main Processing](https://www.youtube.com/watch?v=3nUdkZkm-bU)\
+ - [A.Q.A.R Hardware Components Demonstration and Integration on the Robot with RDK X5 Main Processing](https://www.youtube.com/watch?v=3nUdkZkm-bU)
+ - [All The Videos As A Single Playlist](https://youtube.com/playlist?list=PLTIDtQrRLxYI&si=CntpoTX8GkpKnkB9)
  - [Video of Single Waypoints A.Q.A.R Navigation](https://youtu.be/ByNSVmKMi0U?si=MIVmINDAOnj_lfjH)
  - [Video of Multi Waypoints A.Q.A.R Navigation](https://youtu.be/HZZOqJVW12U)
  - [Closeup Video of A.Q.A.R Navigation](https://youtu.be/kmccFm0IkKU)
