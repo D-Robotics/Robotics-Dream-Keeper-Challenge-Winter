@@ -285,6 +285,11 @@ flowchart LR
 - The RDK X5 executes YOLOv8m Pose Detection with BPU acceleration to estimate human body keypoints and perform fall-down detection.
 - The AI detection program publishes availability information to `/esp32/availability` and sends LINE notifications when a fall-down event is detected.
 
+**4. Future Works**
+
+- Multiple Robot Navigation On the Same Map
+- Report Robot Detection Position to LINE Message API
+
 ## Links and Evidence
 
 # Stage 1 — Ignite Evidence
