@@ -1,6 +1,6 @@
 # Autonomous-Quadruped-Assisting-Robot-A.Q.A.R — Stage 3
 
-- **Participant:** Mark
+- **Participant:** Mark Charukit Thummawuttikul
 - **Stage completed:** 3
 - **Repository:** https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3
 - **Demo video:** [Video of A.Q.A.R on multi-waypoints navigation + Yolov8m Falldown Detection Stack](https://youtu.be/aV60QgwEVpk)
@@ -28,17 +28,17 @@ Actually, my project can still have many more features to implement, and still h
 |---|---|
 | RaspberryPi Camera | - |
 | LiDAR | MS200 |
-| Servo Motors | MicroServo motors (x12 - Motion , x3 Camera Pan/Tilt) |
+| Servo Motors | MicroServo motors (x12 - Motion , x2 Camera Pan/Tilt) |
 
-- **BPU evidence and performance:** Yolov8m Pose Detection BPU Acceleration Benchmark [Here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#5-yolov8m-pose-fall-down-detection--challenge-15)
+- **BPU evidence and performance:** Yolov8m Pose Detection BPU Acceleration Benchmark at 640x480 Resolution [Here](https://github.com/markthesuperpro/RDK-X5-A.Q.A.R-Stage3/tree/main#5-yolov8m-pose-fall-down-detection--challenge-15)
 
 ## Architecture
 
-A.Q.A.R. uses a distributed ROS 2 architecture, with the **D-Robotics RDK X5** responsible for high-level computation, mapping, localization, autonomous navigation, and AI inference. Dedicated microcontrollers handle hardware-specific operations, while a Raspberry Pi Zero 2 W provides the camera streaming interface.
+A.Q.A.R. uses a distributed ROS 2 architecture, with the **D-Robotics RDK X5** responsible for high-level computation, mapping, localization, autonomous navigation, and AI inference. Dedicated microcontrollers handle hardware-specific operations, while a Raspberry Pi Zero with Camera provides the camera streaming interface.
 
 The architecture is divided into three main parts:
 
-1. **Robot Motion Control & LiDAR Acquisition** — ESP32 and ESP32-C3 firmware responsible for quadruped locomotion, servo control, LiDAR acquisition, and optional manual input.
+1. **Robot Motion Control & LiDAR Acquisition** — ESP32 and ESP32-C3 Super Mini Custom Firmware responsible for quadruped locomotion, servo control, LiDAR acquisition, and optional manual input.
 2. **RDK X5 Mapping & Navigation** — ROS 2 nodes responsible for sensor processing, timestamp synchronization, odometry, SLAM mapping, localization, and autonomous navigation using EasyNav.
 3. **Waypoint Execution & AI Fall-Down Detection** — High-level Python programs responsible for waypoint patrol, camera-based human pose detection, fall-down monitoring, and LINE notifications.
 
@@ -274,14 +274,14 @@ flowchart LR
 - SLAM Toolbox uses the stamped LiDAR scans, odometry, and TF information to generate an environment map. The resulting map can be saved as YAML and PNG files.
 - During autonomous navigation, EasyNav uses the saved map, LiDAR input, odometry, and TF information. Its components include the localizer, planner, controller, and recovery system.
 - EasyNav generates `/cmd_vel` messages containing velocity commands. The custom `vel2txt.py` node converts these Twist messages into predefined movement strings and publishes `/cmd_str`.
-- Separate micro-ROS UDP Agent ports are used for LiDAR acquisition and ESP32 motor communication.
+- Separate micro-ROS UDP Agent ports are used for LiDAR acquisition and ESP32 Robot Locomotion Communication.
 
 **3. Waypoint Execution & AI Fall-Down Detection**
 
 - `patrolling_node.py` uses Nav2 Simple Commander to execute predefined waypoint sequences through `NavigateToPose` actions.
 - `easynav_nav2_bridge` connects the Nav2 Simple Commander interface to EasyNav, allowing waypoint navigation without replacing EasyNav as the primary navigation framework.
 - RViz2 also provides an interactive `/goal_pose` input for individual navigation goals.
-- The Raspberry Pi camera connects to a Raspberry Pi Zero 2 W, which provides an MJPEG HTTP stream over Wi-Fi to the RDK X5.
+- The Raspberry Pi Zero with Raspberry Pi Camera, which provides an MJPEG HTTP stream over Wi-Fi to the RDK X5.
 - The RDK X5 executes YOLOv8m Pose Detection with BPU acceleration to estimate human body keypoints and perform fall-down detection.
 - The AI detection program publishes availability information to `/esp32/availability` and sends LINE notifications when a fall-down event is detected.
 
@@ -313,9 +313,11 @@ flowchart LR
 
 | # | Risk | Trigger | Mitigation |
 |---|------|---------|------------|
-| 1 | Robot Weight | Robot is small-sized and is unable to carry heavy weight | Use RDK X5 as control computation node. All data go to RDK X5. |
+| 1 | Robot Weight | Robot is small-sized and can only carry limited weight | Use RDK X5 as control computation node. All data go to RDK X5 via UDP. |
 | 2 | RDK X5 -> ESP32 Micro-ROS-Agent communication failure | Dropped messages, timeout or stale commands | Restart Connection |
 | 3 | Servos Burn-out | Different distributers have different quality of microServos | Servo Replacement |
+| 4 | Battery Limitations| x12 Servo Motors, Lidar and ESP32 continuos Micro-ROS communication takes large amount of power. When sharing battery between them and Raspberrypi Camera, there were not enough power for them. | Split Battery Compartments between RaspberryPi Camera and Low-Level Control |
+| 5 | High Battery Consumption in Long Runs | Even with spliting Battery between Each Components, Battery drains is still high between long runs. | Introduce Extension Power Cords for Testing, Prepare a Second and Third Batch of External Replacement Battery. |
 
 ---
 
